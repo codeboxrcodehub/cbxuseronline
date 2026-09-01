@@ -43,8 +43,8 @@ class CBXUserOnlineAdmin {
 	public $setting;
 
 	public function __construct() {
-		$this->plugin_name = CBX_USERONLINE_PLUGIN_NAME;
-		$this->version     = CBX_USERONLINE_PLUGIN_VERSION;
+		$this->plugin_name = CBXUSERONLINE_PLUGIN_NAME;
+		$this->version     = CBXUSERONLINE_PLUGIN_VERSION;
 
 		$this->setting = new CBXUseronlineSetting();
 	}
@@ -77,13 +77,13 @@ class CBXUserOnlineAdmin {
 		$page    = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
 
 
-		$css_url_part     = CBX_USERONLINE_PLUGIN_ROOT_URL . 'assets/css/';
-		$js_url_part      = CBX_USERONLINE_PLUGIN_ROOT_URL . 'assets/js/';
-		$vendors_url_part = CBX_USERONLINE_PLUGIN_ROOT_URL . 'assets/vendors/';
+		$css_url_part     = CBXUSERONLINE_PLUGIN_ROOT_URL . 'assets/css/';
+		$js_url_part      = CBXUSERONLINE_PLUGIN_ROOT_URL . 'assets/js/';
+		$vendors_url_part = CBXUSERONLINE_PLUGIN_ROOT_URL . 'assets/vendors/';
 
-		$css_path_part     = CBX_USERONLINE_PLUGIN_ROOT_PATH . 'assets/css/';
-		$js_path_part      = CBX_USERONLINE_PLUGIN_ROOT_PATH . 'assets/js/';
-		$vendors_path_part = CBX_USERONLINE_PLUGIN_ROOT_PATH . 'assets/vendors/';
+		$css_path_part     = CBXUSERONLINE_PLUGIN_ROOT_PATH . 'assets/css/';
+		$js_path_part      = CBXUSERONLINE_PLUGIN_ROOT_PATH . 'assets/js/';
+		$vendors_path_part = CBXUSERONLINE_PLUGIN_ROOT_PATH . 'assets/vendors/';
 
 		if ( $page == 'cbxuseronline-settings' ) {
 			wp_register_style( 'awesome-notifications', $vendors_url_part . 'awesome-notifications/style.css', [], $version );
@@ -141,13 +141,13 @@ class CBXUserOnlineAdmin {
 		$view    = isset( $_GET['view'] ) ? sanitize_text_field( wp_unslash( $_GET['view'] ) ) : ''; //phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$suffix  = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
 
-		$css_url_part     = CBX_USERONLINE_PLUGIN_ROOT_URL . 'assets/css/';
-		$js_url_part      = CBX_USERONLINE_PLUGIN_ROOT_URL . 'assets/js/';
-		$vendors_url_part = CBX_USERONLINE_PLUGIN_ROOT_URL . 'assets/vendors/';
+		$css_url_part     = CBXUSERONLINE_PLUGIN_ROOT_URL . 'assets/css/';
+		$js_url_part      = CBXUSERONLINE_PLUGIN_ROOT_URL . 'assets/js/';
+		$vendors_url_part = CBXUSERONLINE_PLUGIN_ROOT_URL . 'assets/vendors/';
 
-		$css_path_part     = CBX_USERONLINE_PLUGIN_ROOT_PATH . 'assets/css/';
-		$js_path_part      = CBX_USERONLINE_PLUGIN_ROOT_PATH . 'assets/js/';
-		$vendors_path_part = CBX_USERONLINE_PLUGIN_ROOT_PATH . 'assets/vendors/';
+		$css_path_part     = CBXUSERONLINE_PLUGIN_ROOT_PATH . 'assets/css/';
+		$js_path_part      = CBXUSERONLINE_PLUGIN_ROOT_PATH . 'assets/js/';
+		$vendors_path_part = CBXUSERONLINE_PLUGIN_ROOT_PATH . 'assets/vendors/';
 
 		$translation_placeholder =
 			[
@@ -358,6 +358,14 @@ class CBXUserOnlineAdmin {
 					'type'    => 'heading',
 					'default' => '',
 				],
+				'enable_consent_plugin' => [
+					'name'     => 'enable_consent_plugin',
+					'label'    => esc_html__( 'Integrate Cookie Content Plugin', 'cbxuseronline' ),
+					'desc'     => '<p>' . esc_html__( 'Integration with cookie content plugin(Example: Complianz, CookieYes integration in pro addon).', 'cbxuseronline' ) ,
+					'type'     => 'select',
+					'options'  => CBXUseronlineHelper:: cookie_content_plugins(),
+					'default'  => 'no'
+				],
 				'record_last_login'        => [
 					'name'    => 'record_last_login',
 					'label'   => esc_html__( 'Record user last login', 'cbxuseronline' ),
@@ -424,7 +432,7 @@ class CBXUserOnlineAdmin {
 			esc_html__( 'CBX Useronline', 'cbxuseronline' ),
 			'manage_options', 'cbxuseronline',
 			[ $this, 'menu_dashboard' ],
-			CBX_USERONLINE_PLUGIN_ROOT_URL . 'assets/images/widget_icons/useronline-icon-white.png'
+			CBXUSERONLINE_PLUGIN_ROOT_URL . 'assets/images/widget_icons/useronline-icon-white.png'
 		);
 
 		do_action( 'cbxuseronline_admin_pages_start' );
@@ -531,8 +539,13 @@ class CBXUserOnlineAdmin {
 		global $wpdb;
 		$cbxuseronline_tablename = CBXUseronlineHelper::get_tablename();
 
-		//phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$real_purge = $wpdb->query( "DELETE FROM $cbxuseronline_tablename" );
+		//phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$real_purge = $wpdb->query(
+			"DELETE FROM `" . esc_sql( $cbxuseronline_tablename ) . "`"
+		);
+		//phpcs:enable
+
+		//$real_purge = $wpdb->query( "DELETE FROM $cbxuseronline_tablename" );
 
 		if ( $real_purge !== false ) {
 			do_action( 'cbxuseronline_record_cleaned' );
@@ -679,7 +692,8 @@ class CBXUserOnlineAdmin {
 	public function custom_plugin_row_meta( $links, $file ) {
 		if ( strpos( $file, 'cbxuseronline.php' ) !== false ) {
 
-			if (defined( 'CBX_USERONLINEPROADDON_PLUGIN_NAME' ) || in_array( 'cbxuseronlineproaddon/cbxuseronlineproaddon.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) ) {
+			//phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+			if (defined( 'CBXUSERONLINEPROADDON_PLUGIN_NAME' ) || in_array( 'cbxuseronlineproaddon/cbxuseronlineproaddon.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) ) {
 				$new_links['pro'] = '<a target="_blank" style="color: #6648fe !important; font-weight: bold;" href="https://codeboxr.com/contact-us/" aria-label="' . esc_attr__( 'Pro Support', 'cbxuseronline' ) . '">' . esc_html__( 'Pro Support', 'cbxuseronline' ) . '</a>';
 			} else {
 				$new_links['pro'] = '<a style="color: #6648fe !important; font-weight: bold;" href="https://codeboxr.com/product/cbx-user-online-for-wordpress/" target="_blank">' . esc_html__( 'Buy Pro', 'cbxuseronline' ) . '</a>';
@@ -704,7 +718,7 @@ class CBXUserOnlineAdmin {
 		if ( isset( $options['plugins'] ) && $options['action'] == 'update' && $options['type'] == 'plugin' ) {
 			if ( isset( $options['plugins'] ) && is_array( $options['plugins'] ) && sizeof( $options['plugins'] ) > 0 ) {
 				foreach ( $options['plugins'] as $each_plugin ) {
-					if ( $each_plugin == CBX_USERONLINE_PLUGIN_BASE_NAME ) {
+					if ( $each_plugin == CBXUSERONLINE_PLUGIN_BASE_NAME ) {
 						//create tables
 						CBXUserOnlineHelper::create_tables();
 
@@ -724,7 +738,7 @@ class CBXUserOnlineAdmin {
 		$saved_version = get_option( 'cbxuseronline_version' );
 
 
-		if ( $saved_version === false || version_compare( $saved_version, CBX_USERONLINE_PLUGIN_VERSION, '<' ) ) {
+		if ( $saved_version === false || version_compare( $saved_version, CBXUSERONLINE_PLUGIN_VERSION, '<' ) ) {
 			//create tables
 			CBXUserOnlineHelper::create_tables();
 
@@ -734,7 +748,7 @@ class CBXUserOnlineAdmin {
 			set_transient( 'cbxuseronline_upgraded_notice', 1 );
 
 			// Update the saved version
-			update_option( 'cbxuseronline_version', CBX_USERONLINE_PLUGIN_VERSION );
+			update_option( 'cbxuseronline_version', CBXUSERONLINE_PLUGIN_VERSION );
 		}
 	}//end plugin_upgrader_process_complete
 
@@ -751,7 +765,7 @@ class CBXUserOnlineAdmin {
 			return;
 		}
 
-		if ( defined( 'CBX_USERONLINEPROADDON_PLUGIN_NAME' ) ) {
+		if ( defined( 'CBXUSERONLINEPROADDON_PLUGIN_NAME' ) ) {
 			return;
 		}
 
@@ -790,7 +804,7 @@ class CBXUserOnlineAdmin {
 			echo '<div style="border-left-color:#24bb64;" class="notice notice-success is-dismissible">';
 			echo '<div class="notice-notes">';
 			/* translators: %s: User online core plugin version */
-			echo '<p class="notice-note"><img style="float: left; display: inline-block; margin-right: 15px; width: 30px;" src="' . esc_url(CBX_USERONLINE_PLUGIN_ROOT_URL) . 'assets/images/icon_brand_48.png' . '"/>' . sprintf( wp_kses(__( 'Thanks for installing/deactivating <strong>CBX User Online & Last Login</strong> V%s - Codeboxr Team', 'cbxuseronline' ), ['strong' => []]), esc_attr(CBX_USERONLINE_PLUGIN_VERSION) ) . '</p>'; //phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+			echo '<p class="notice-note"><img style="float: left; display: inline-block; margin-right: 15px; width: 30px;" src="' . esc_url(CBXUSERONLINE_PLUGIN_ROOT_URL) . 'assets/images/icon_brand_48.png' . '"/>' . sprintf( wp_kses(__( 'Thanks for installing/deactivating <strong>CBX User Online & Last Login</strong> V%s - Codeboxr Team', 'cbxuseronline' ), ['strong' => []]), esc_attr(CBXUSERONLINE_PLUGIN_VERSION) ) . '</p>'; //phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
 			/* translators: 1: Plugin setting url page 2. Documentation url */
 			echo '<p class="notice-note">' . sprintf( wp_kses(__( 'Check <a href="%1$s">Plugin Setting</a> | <a href="%2$s" target="_blank"><span class="dashicons dashicons-external"></span> Documentation</a>', 'cbxuseronline' ), ['a' => ['href' => [], 'target' => []], 'span' => ['class' => []]]), esc_url(admin_url( 'admin.php?page=cbxuseronline' )), 'https://codeboxr.com/doc/cbxuseronline-doc/' ) . '</p>';
 			echo '</div>';
@@ -808,7 +822,7 @@ class CBXUserOnlineAdmin {
 				echo '<div style="border-left-color:#24bb64;" class="notice notice-success is-dismissible">';
 				echo '<div class="notice-notes">';
 				/* translators: %s: User online core plugin version */
-				echo '<p class="notice-note"><img style="float: left; display: inline-block; margin-right: 15px; width: 30px;" src="' . esc_url(CBX_USERONLINE_PLUGIN_ROOT_URL) . 'assets/images/icon_brand_48.png' . '"/>' . sprintf( wp_kses(__( 'Thanks for upgrading <strong>CBX User Online & Last Login</strong> V%s , enjoy the new features and bug fixes - Codeboxr Team', 'cbxuseronline' ), ['strong' => []]), esc_attr(CBX_USERONLINE_PLUGIN_VERSION) ) . '</p>'; //phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+				echo '<p class="notice-note"><img style="float: left; display: inline-block; margin-right: 15px; width: 30px;" src="' . esc_url(CBXUSERONLINE_PLUGIN_ROOT_URL) . 'assets/images/icon_brand_48.png' . '"/>' . sprintf( wp_kses(__( 'Thanks for upgrading <strong>CBX User Online & Last Login</strong> V%s , enjoy the new features and bug fixes - Codeboxr Team', 'cbxuseronline' ), ['strong' => []]), esc_attr(CBXUSERONLINE_PLUGIN_VERSION) ) . '</p>'; //phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
 				/* translators: 1: Plugin setting url page 2. Documentation url */
 				echo '<p class="notice-note">' . sprintf( wp_kses(__( 'Check <a href="%1$s">Plugin Setting</a> | <a href="%2$s" target="_blank"><span class="dashicons dashicons-external"></span> Documentation</a>', 'cbxuseronline' ), ['a' => ['href' => [], ['target' => []]]]), esc_url(admin_url( 'admin.php?page=cbxuseronline' )), 'https://codeboxr.com/doc/cbxuseronline-doc/' ) . '</p>';
 
@@ -845,21 +859,14 @@ class CBXUserOnlineAdmin {
 		}
 
 		//if the pro addon is active or installed
-		if (defined( 'CBX_USERONLINEPROADDON_PLUGIN_NAME' ) || in_array( 'cbxuseronlineproaddon/cbxuseronlineproaddon.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) ) {
+		//phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+		if (defined( 'CBXUSERONLINEPROADDON_PLUGIN_NAME' ) || in_array( 'cbxuseronlineproaddon/cbxuseronlineproaddon.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) ) {
 			//plugin is activated
-
-			//$plugin_version = CBX_USERONLINEPROADDON_PLUGIN_VERSION;
-
-
-			/*if(version_compare($plugin_version,'x.x.x', '<=') ){
-				echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'CBX User Online & Last Login Pro Addon Vx.x.x or any previous version is not compatible with CBX User Online & Last Login Vx.x.x or later. Please update CBX User Online & Last Login Pro Addon to version x.x.0 or later  - Codeboxr Team', 'cbxuseronline' ) . '</p></div>';
-			}*/
-
 			/* translators: 1: Pro addon url 2. Pro addon version */
 			echo '<div style="border-left-color:#24bb64;" class="notice notice-success is-dismissible">';
 			echo '<div class="notice-notes">';
 			/* translators: 1: External plugin/product details url */
-			echo '<p class="notice-note">' . sprintf( wp_kses(__( 'CBX User Online & Last Login <a target="_blank" href="%1$s">Pro Addon V %2$s</a> installed and activated  - Codeboxr Team', 'cbxuseronline' ), ['a' => ['href' => [], 'target' => []]]), 'https://codeboxr.com/product/cbx-user-online-for-wordpress/', esc_attr(CBX_USERONLINEPROADDON_PLUGIN_VERSION) ) . '</p>';
+			echo '<p class="notice-note">' . sprintf( wp_kses(__( 'CBX User Online & Last Login <a target="_blank" href="%1$s">Pro Addon V %2$s</a> installed and activated  - Codeboxr Team', 'cbxuseronline' ), ['a' => ['href' => [], 'target' => []]]), 'https://codeboxr.com/product/cbx-user-online-for-wordpress/', esc_attr(CBXUSERONLINEPROADDON_PLUGIN_VERSION) ) . '</p>';
 			echo '</div>';
 			echo '</div>';
 		} else {
@@ -961,8 +968,13 @@ class CBXUserOnlineAdmin {
 			global $wpdb;
 
 			foreach ($table_names as $table_name){
-				//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-				$query_result = $wpdb->query(  "DROP TABLE IF EXISTS {$table_name}");
+				//phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$query_result = $wpdb->query(
+					"DROP TABLE IF EXISTS `" . esc_sql( $table_name ) . "`"
+				);
+				//phpcs:enable
+
+				//$query_result = $wpdb->query(  "DROP TABLE IF EXISTS {$table_name}");
 			}
 
 			do_action( 'cbxuseronline_plugin_tables_deleted_after', $table_names );

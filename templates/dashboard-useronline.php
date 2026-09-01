@@ -1,4 +1,5 @@
 <?php
+//phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 /**
  * This template provides the dashboard view of the plugin
  *
@@ -63,7 +64,7 @@ if ( ! defined( 'WPINC' ) ) {
 						$user_count = isset( $userdata['count'] ) ? intval( $userdata['count'] ) : 0;
 
 
-						$output_online_count = CBXUseronlineHelper::get_correct_plugral_text( $user_count, __( 'Total <strong>%</strong> users', 'cbxuseronline' ), __( 'Total <strong>%</strong> user', 'cbxuseronline' ) );
+						$output_online_count = CBXUseronlineHelper::get_correct_plugral_text( $user_count, wp_kses(__( 'Total <strong>%</strong> users', 'cbxuseronline' ), ['strong' => []]), wp_kses(__( 'Total <strong>%</strong> user', 'cbxuseronline' ), ['strong' => []]) );
 
 
 						$members       = isset( $userdata['users_bygroup']['user'] ) ? $userdata['users_bygroup']['user'] : [];
@@ -76,7 +77,7 @@ if ( ! defined( 'WPINC' ) ) {
 						}
 
 
-						$output_online_count_parts .= CBXUseronlineHelper::get_correct_plugral_text( $members_count, __( ' <strong>%</strong> members', 'cbxuseronline' ), __( ' <strong>%</strong> member', 'cbxuseronline' ) );
+						$output_online_count_parts .= CBXUseronlineHelper::get_correct_plugral_text( $members_count, wp_kses(__( ' <strong>%</strong> members', 'cbxuseronline' ), ['strong' => []]), wp_kses(__( ' <strong>%</strong> member', 'cbxuseronline' ), ['strong' => []]) );
 
 
 						$guest        = isset( $userdata['users_bygroup']['guest'] ) ? $userdata['users_bygroup']['guest'] : [];
@@ -88,7 +89,7 @@ if ( ! defined( 'WPINC' ) ) {
 						}
 
 
-						$output_online_count_parts .= CBXUseronlineHelper::get_correct_plugral_text( $guests_count, __( ' <strong>%</strong> guests', 'cbxuseronline' ), __( ' <strong>%</strong> guest', 'cbxuseronline' ) );
+						$output_online_count_parts .= CBXUseronlineHelper::get_correct_plugral_text( $guests_count, wp_kses(__( ' <strong>%</strong> guests', 'cbxuseronline' ), ['strong' => []]), wp_kses(__( ' <strong>%</strong> guest', 'cbxuseronline' ), ['strong' => []]) );
 
 
 						$bot        = isset( $userdata['users_bygroup']['bot'] ) ? $userdata['users_bygroup']['bot'] : [];
@@ -99,16 +100,16 @@ if ( ! defined( 'WPINC' ) ) {
 							$output_online_count_parts .= ',';
 						}
 
-						$output_online_count_parts .= CBXUseronlineHelper::get_correct_plugral_text( $bots_count, __( ' <strong>%</strong> bots', 'cbxuseronline' ), __( ' <strong>%</strong> bot', 'cbxuseronline' ) );
+						$output_online_count_parts .= CBXUseronlineHelper::get_correct_plugral_text( $bots_count, wp_kses(__( ' <strong>%</strong> bots', 'cbxuseronline' ), ['strong' => []]), wp_kses(__( ' <strong>%</strong> bot', 'cbxuseronline' ), ['strong' => []]) );
 
 						if ( $output_online_count_parts != '' ) {
-							$output_online_count .= esc_html__( ' including', 'cbxuseronline' );
+							$output_online_count .= ' '.esc_html__( 'including', 'cbxuseronline' );
 							$output_online_count .= $output_online_count_parts;
 						}
 
-						$output_online_count .= esc_html__( ' online', 'cbxuseronline' );
+						$output_online_count .= esc_html__( 'online', 'cbxuseronline' );
 						if ( $page != '' ) {
-							$output_online_count .= esc_html__( ' on this page', 'cbxuseronline' );
+							$output_online_count .= esc_html__( 'on this page', 'cbxuseronline' );
 						}
 						$output_online_count = '<p style="margin-bottom: 10px;">' . $output_online_count . '</p>';
 
@@ -182,7 +183,7 @@ if ( ! defined( 'WPINC' ) ) {
 									<td>' . esc_attr( $mobile_label ) . '</td>									
 									<td>' . esc_attr( $user_ip ) . '</td>									
 									<td>' . esc_attr( $timestamp ) . '</td>									
-									<td><a target="_blank" href="' . $page_url . '">' . esc_attr( $page_title ) . '</a></td>									
+									<td><a target="_blank" href="' . esc_url($page_url) . '">' . esc_attr( $page_title ) . '</a></td>									
 								</tr>';
 							}
 
@@ -202,7 +203,6 @@ if ( ! defined( 'WPINC' ) ) {
 						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 						echo $output;
 						?>
-
                         <div class="clear clearfix"></div>
                     </div>
                 </div>

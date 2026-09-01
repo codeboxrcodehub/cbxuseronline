@@ -1,4 +1,5 @@
 <?php
+//phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 // Prevent direct file access
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

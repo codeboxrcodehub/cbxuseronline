@@ -18,7 +18,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 /**
  * The code that runs during plugin uninstall.
  */
-function uninstall_cbxuseronline() {
+function cbxuseronline_uninstall() {
 	require_once plugin_dir_path( __FILE__ ) . 'includes/CBXUseronlineSetting.php';
 	require_once plugin_dir_path( __FILE__ ) . 'includes/CBXUserOnlineHelper.php';
 	require_once plugin_dir_path( __FILE__ ) . 'includes/CBXUseronlineUninstall.php';
@@ -27,6 +27,6 @@ function uninstall_cbxuseronline() {
 	CBXUseronlineUninstall::uninstall();
 }//end function uninstall_cbxuseronline
 
-if ( ! defined( 'CBX_USERONLINE_PLUGIN_NAME' ) ) {
-	uninstall_cbxuseronline();
+if ( ! defined( 'CBXUSERONLINE_PLUGIN_NAME' ) ) {
+	cbxuseronline_uninstall();
 }

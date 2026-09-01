@@ -6,63 +6,37 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- *
- * Unique identifier for your widget.
- *
- *
- * The variable name is used as the text domain when internationalizing strings
- * of text. Its value should match the Text Domain file header in the main
- * widget file.
- *
- * @since    1.0.0
- *
- * @var      string
- */
-class CBXOnlineWidget extends WP_Widget {
-	/**
-	 * Specifies the classname and description, instantiates the widget,
-	 * loads localization files, and includes necessary stylesheets and JavaScript.
-	 */
+class CBXUserOnlineCurrentOnlineClassicWidget extends WP_Widget {
 	public function __construct() {
-
 		parent::__construct(
 			$this->get_widget_slug(),
-			esc_html__( 'CBX: Online Users', 'cbxuseronline' ),
+			esc_html__( 'CBX Online: Current Online User', 'cbxuseronline' ),
 			[
 				'classname'                   => $this->get_widget_slug() . '-class',
-				'description'                 => esc_html__( 'This widget shows online users based on widget setting', 'cbxuseronline' ),
+				'description'                 => esc_html__( 'This widget shows current online users based on widget setting.', 'cbxuseronline' ),
 				'customize_selective_refresh' => true,
 				'show_instance_in_rest'       => true,
 			]
 		);
-
 	}//end constructor
 
 
 	/**
 	 * Return the widget slug.
 	 *
-	 * @return    Plugin slug variable.
-	 * @since    1.0.0
-	 *
+	 * @return string
 	 */
-	public function get_widget_slug() {
-		//return $this->widget_slug;
-		return 'cbxuseronline';
-	}
-
-	/*--------------------------------------------------*/
-	/* Widget API Functions
-	/*--------------------------------------------------*/
+	private function get_widget_slug() {
+		return 'cbxuseronlinecurrentonline';
+	}//end method get_widget_slug
 
 	/**
-	 * Outputs the content of the widget.
+	 * Widget method
 	 *
-	 * @param  array args  The array of form elements
-	 * @param  array instance The current instance of the widget
+	 * @param $args
+	 * @param $instance
 	 *
-	 * @return string
+	 * @return void
 	 */
 	public function widget( $args, $instance ) {
 		if ( ! isset ( $args['widget_id'] ) ) {
@@ -104,7 +78,7 @@ class CBXOnlineWidget extends WP_Widget {
 		}
 
 
-		$instance = apply_filters( 'cbxuseronline_widget_widget', $instance, $checked_fields );
+		$instance = apply_filters( 'cbxuseronline_currentonline_widget_widget', $instance, $checked_fields );
 
 
 		$instance['page'] = ( isset( $instance['page'] ) && intval( $instance['page'] ) ) ? sanitize_text_field( wp_unslash($_SERVER['REQUEST_URI']) ) : ''; //phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated
@@ -154,7 +128,7 @@ class CBXOnlineWidget extends WP_Widget {
 			}
 		}
 
-		$instance = apply_filters( 'cbxuseronline_widget_update', $instance, $new_instance, $old_instance );
+		$instance = apply_filters( 'cbxuseronline_currentonline_widget_update', $instance, $new_instance, $old_instance );
 
 		return $instance;
 
@@ -181,7 +155,7 @@ class CBXOnlineWidget extends WP_Widget {
 			'linkusername'     => 1  //link author page
 		];
 
-		$fields = apply_filters( 'cbxuseronline_widget_form_fields', $fields );
+		$fields = apply_filters( 'cbxuseronline_currentonline_widget_form_fields', $fields );
 
 		$instance = wp_parse_args(
 			(array) $instance,
@@ -193,4 +167,4 @@ class CBXOnlineWidget extends WP_Widget {
 		// Display the admin form
 		include( plugin_dir_path( __FILE__ ) . 'views/admin.php' );
 	}//end form
-}//end class CBXOnlineWidget
+}//end class CBXUserOnlineCurrentOnlineClassicWidget

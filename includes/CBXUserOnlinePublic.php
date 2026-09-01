@@ -44,8 +44,8 @@ class CBXUserOnlinePublic {
 
 
 	public function __construct() {
-		$this->plugin_name = CBX_USERONLINE_PLUGIN_NAME;
-		$this->version     = CBX_USERONLINE_PLUGIN_VERSION;
+		$this->plugin_name = CBXUSERONLINE_PLUGIN_NAME;
+		$this->version     = CBXUSERONLINE_PLUGIN_VERSION;
 
 		$this->setting = new CBXUseronlineSetting();
 	}
@@ -158,7 +158,7 @@ class CBXUserOnlinePublic {
 		foreach ( $bots as $name => $lookfor ) {
 			if ( stristr( $user_agent, $lookfor ) !== false ) {
 
-				$user_id   = isset($_COOKIE[ CBX_USERONLINE_COOKIE_NAME ])? sanitize_text_field(wp_unslash($_COOKIE[ CBX_USERONLINE_COOKIE_NAME ])) : '';
+				$user_id   = isset($_COOKIE[ CBXUSERONLINE_COOKIE_NAME ])? sanitize_text_field(wp_unslash($_COOKIE[ CBXUSERONLINE_COOKIE_NAME ])) : '';
 				$user_name = $name;
 				$username  = $lookfor;
 				$user_type = 'bot';
@@ -177,8 +177,8 @@ class CBXUserOnlinePublic {
 				$user_name = $current_user->display_name;
 				$user_type = 'user';
 				$where     = $wpdb->prepare( "WHERE user_id = %d", $user_id );
-			} elseif ( isset( $_COOKIE[ CBX_USERONLINE_COOKIE_NAME ] ) ) {
-				$user_id = isset($_COOKIE[ CBX_USERONLINE_COOKIE_NAME ])? sanitize_text_field(wp_unslash($_COOKIE[ CBX_USERONLINE_COOKIE_NAME ])) : '';
+			} elseif ( isset( $_COOKIE[ CBXUSERONLINE_COOKIE_NAME ] ) ) {
+				$user_id = isset($_COOKIE[ CBXUSERONLINE_COOKIE_NAME ])? sanitize_text_field(wp_unslash($_COOKIE[ CBXUSERONLINE_COOKIE_NAME ])) : '';
 
 				$user_name = ( ! empty( $_COOKIE[ 'comment_author_' . COOKIEHASH ] ) ) ? trim( wp_strip_all_tags( wp_unslash($_COOKIE[ 'comment_author_' . COOKIEHASH ]) ) ) : esc_html__( 'Guest', 'cbxuseronline' );
 				$user_type = 'guest';
@@ -205,8 +205,18 @@ class CBXUserOnlinePublic {
 		// Purge table
 		do_action( 'cbxuseronline_record_refreshed_before' );
 
-		//phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$real_purge = $wpdb->query( $wpdb->prepare( "DELETE FROM $online_user_table WHERE userid = %s OR timestamp < DATE_SUB(%s, INTERVAL %d SECOND)", $userid, $timestamp, $refresh_time ) );
+		//phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$real_purge = $wpdb->query(
+			$wpdb->prepare(
+				"DELETE FROM `" . esc_sql( $online_user_table ) . "` WHERE userid = %s OR timestamp < DATE_SUB(%s, INTERVAL %d SECOND)",
+				$userid,
+				$timestamp,
+				$refresh_time
+			)
+		);
+		//phpcs:enable
+
+		//$real_purge = $wpdb->query( $wpdb->prepare( "DELETE FROM $online_user_table WHERE userid = %s OR timestamp < DATE_SUB(%s, INTERVAL %d SECOND)", $userid, $timestamp, $refresh_time ) );
 
 		if ( $real_purge !== false ) {
 			do_action( 'cbxuseronline_record_refreshed' );
@@ -224,8 +234,14 @@ class CBXUserOnlinePublic {
 		$wpdb->replace( $online_user_table, $data );
 
 		// Count Users Online
-		//phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$mostonline_now = intval( $wpdb->get_var( "SELECT COUNT( * ) FROM $online_user_table" ) );
+		//phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$mostonline_now = intval(
+			$wpdb->get_var(
+				"SELECT COUNT(*) FROM `" . esc_sql( $online_user_table ) . "`"
+			)
+		);
+		//phpcs:enabled
+		//$mostonline_now = intval( $wpdb->get_var( "SELECT COUNT( * ) FROM $online_user_table" ) );
 
 		$mostonline_old = get_option( 'cbxuseronline_mostonline' );
 		if ( $mostonline_old === false || ( $mostonline_now > intval( $mostonline_old['count'] ) ) ) {
@@ -248,8 +264,15 @@ class CBXUserOnlinePublic {
 
 		//on logout user delete user's log from online table
 		if ( $user_id > 0 ) {
-			//phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-			$wpdb->query( $wpdb->prepare( "DELETE FROM $online_user_table WHERE userid=%d", $user_id ) );
+			//phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->query(
+				$wpdb->prepare(
+					"DELETE FROM `" . esc_sql( $online_user_table ) . "` WHERE userid = %d",
+					$user_id
+				)
+			);
+			//phpcs:enabled
+			//$wpdb->query( $wpdb->prepare( "DELETE FROM $online_user_table WHERE userid=%d", $user_id ) );
 		}
 	}//end method remove_user_log
 
@@ -275,7 +298,7 @@ class CBXUserOnlinePublic {
 	}//end method enqueue_scripts
 
 	public function widgets_init() {
-		register_widget( 'CBXOnlineWidget' );
+		register_widget( 'CBXUserOnlineCurrentOnlineClassicWidget' );
 	}//end method widgets_init
 
 
@@ -286,13 +309,12 @@ class CBXUserOnlinePublic {
 	 */
 	public function init_elementor_widgets() {
 		//include the file
-		if ( ! class_exists( 'CBXOnlineElementorWidget' ) ) {
-			require_once CBX_USERONLINE_PLUGIN_ROOT_PATH . 'widgets/elementor-widget/class-cbxonline-elementor-widget.php';
+		if ( ! class_exists( 'CBXUserOnlineCurrentOnlineElementorWidget' ) ) {
+			require_once CBXUSERONLINE_PLUGIN_ROOT_PATH . 'includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php';
 		}
 
 		//register the widget
-		\Elementor\Plugin::instance()->widgets_manager->register( new CBXOnlineElementorWidget\Widgets\CBXOnlineElementorWidget() );
-
+		\Elementor\Plugin::instance()->widgets_manager->register( new CBXUserOnlineCurrentOnlineElementorWidget() );
 	}//end method widgets_registered
 
 
@@ -315,10 +337,10 @@ class CBXUserOnlinePublic {
 	 * Load Elementor Custom Icon
 	 */
 	function elementor_icon_loader() {
-		wp_register_style( 'cbx_useronline_elementor_icon',
-			CBX_USERONLINE_PLUGIN_ROOT_URL . 'assets/css/cbxuseronline-elementor.css', false,
+		wp_register_style( 'cbxuseronline_elementor_icon',
+			CBXUSERONLINE_PLUGIN_ROOT_URL . 'assets/css/cbxuseronline-elementor.css', false,
 			$this->version );
-		wp_enqueue_style( 'cbx_useronline_elementor_icon' );
+		wp_enqueue_style( 'cbxuseronline_elementor_icon' );
 	}//end method elementor_icon_loader
 
 
@@ -326,8 +348,8 @@ class CBXUserOnlinePublic {
 	 * // Before VC Init
 	 */
 	public function vc_before_init_actions() {
-		if ( ! class_exists( 'CBXOnlineWPBWidget' ) ) {
-			require_once CBX_USERONLINE_PLUGIN_ROOT_PATH . 'widgets/vc-widget/class-cbxonline-wpb-widget.php';
+		if ( ! class_exists( 'CBXUserOnlineCurrentOnlineVCWidget' ) ) {
+			require_once CBXUSERONLINE_PLUGIN_ROOT_PATH . 'includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php';
 		}
 	}// end method vc_before_init_actions
 

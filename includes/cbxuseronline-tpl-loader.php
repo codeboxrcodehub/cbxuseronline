@@ -34,7 +34,7 @@ function cbxuseronline_locate_template( $template_name, $template_path = '', $de
 	}
 
 	if ( ! $default_path ) {
-		$default_path = CBX_USERONLINE_PLUGIN_ROOT_PATH . 'templates/';
+		$default_path = CBXUSERONLINE_PLUGIN_ROOT_PATH . 'templates/';
 	}
 
 	// Look within passed path within the theme - this is priority.

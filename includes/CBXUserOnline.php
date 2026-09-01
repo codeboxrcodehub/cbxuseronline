@@ -65,8 +65,8 @@ class CBXUserOnline {
 	 * @since    1.0.0
 	 */
 	public function __construct() {
-		$this->plugin_name = CBX_USERONLINE_PLUGIN_NAME;
-		$this->version     = CBX_USERONLINE_PLUGIN_VERSION;
+		$this->plugin_name = CBXUSERONLINE_PLUGIN_NAME;
+		$this->version     = CBXUSERONLINE_PLUGIN_VERSION;
 
 
 		$this->load_dependencies();
@@ -116,7 +116,7 @@ class CBXUserOnline {
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/CBXUserOnlineHelper.php';     //helper method , call all statically
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/cbxuseronline-functions.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/CBXUseronlineSetting.php';   //add the setting api
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'widgets/classic-widget/cbxonline-widget.php'; //widget
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/widgets/classic/CBXUserOnlineCurrentOnlineClassicWidget.php'; //classic widget
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/CBXUserOnlineAdmin.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/CBXUserOnlinePublic.php';
 	}//end method load_dependencies
@@ -132,21 +132,11 @@ class CBXUserOnline {
 	 * @access   private
 	 */
 	private function define_common_hooks() {
-		add_action( 'plugins_loaded', [ $this, 'load_plugin_textdomain' ] );
 		add_action( 'plugins_loaded', [ $this, 'house_keepings' ] );
 
 
 		add_action( 'init', [ 'CBXUseronlineHelper', 'init_cookie' ] );
 	}//end method define_common_hooks
-
-	/**
-	 * Load the plugin text domain for translation.
-	 *
-	 * @since    1.1.1
-	 */
-	public function load_plugin_textdomain() {
-		load_plugin_textdomain( 'cbxuseronline', false, CBX_USERONLINE_PLUGIN_ROOT_PATH . 'languages/' );
-	}//end method load_plugin_textdomain
 
 	/**
 	 * Register all of the hooks related to the admin area functionality
@@ -268,12 +258,13 @@ class CBXUserOnline {
 			include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
 		}
 
-		if ( defined( 'CBX_USERONLINEPROADDON_PLUGIN_NAME' ) || in_array( 'cbxuseronlineproaddon/cbxuseronlineproaddon.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) )  ) {
+		//phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+		if ( defined( 'CBXUSERONLINEPROADDON_PLUGIN_NAME' )) {
 			//plugin is activated
 
-			$plugin_version = CBX_USERONLINEPROADDON_PLUGIN_VERSION;
+			$plugin_version = CBXUSERONLINEPROADDON_PLUGIN_VERSION;
 
-			if ( version_compare( $plugin_version, '1.0.15', '<' ) ) {
+			if ( version_compare( $plugin_version, '1.1.8', '<' ) ) {
 				deactivate_plugins( 'cbxuseronlineproaddon/cbxuseronlineproaddon.php' );
 				set_transient( 'cbxuseronline_deactivated_notice', 1 );
 			}

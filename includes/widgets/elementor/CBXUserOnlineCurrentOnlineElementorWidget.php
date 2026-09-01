@@ -1,26 +1,28 @@
 <?php
 
-namespace CBXOnlineElementorWidget\Widgets;
+//namespace CBXOnlineElementorWidget\Widgets;
+
+
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
 /**
- * CBX Latest Tweets Elementor Widget
+ * Current online user Elementor Widget
  */
-class CBXOnlineElementorWidget extends \Elementor\Widget_Base {
+class CBXUserOnlineCurrentOnlineElementorWidget extends \Elementor\Widget_Base {
 
 	/**
 	 * Retrieve Online User widget name.
 	 *
 	 * @return string Widget name.
-	 * @since  1.0.9
+	 * @since  2.0.0
 	 * @access public
 	 *
 	 */
 	public function get_name() {
-		return 'cbx_online_user';
+		return 'cbxuseronlinecurrentonline';
 	}
 
 	/**
@@ -32,8 +34,10 @@ class CBXOnlineElementorWidget extends \Elementor\Widget_Base {
 	 *
 	 */
 	public function get_title() {
-		return esc_html__( 'Online user', 'cbxuseronline' );
-	}
+		return esc_html__( 'CBX Online: Current Online User', 'cbxuseronline' );
+	}//end method get_title
+
+
 
 	/**
 	 * Get widget icon.
@@ -47,22 +51,7 @@ class CBXOnlineElementorWidget extends \Elementor\Widget_Base {
 	 */
 	public function get_icon() {
 		return 'cbxonlineuser-icon';
-	}
-
-	/**
-	 * Get widget categories.
-	 *
-	 * Retrieve the widget categories.
-	 *
-	 * @return array Widget categories.
-	 * @since  1.0.9
-	 * @access public
-	 *
-	 */
-	public function get_categories() {
-		return [ 'cbxuseronline' ];
-	}
-
+	}//end method get_icon
 
 	/**
 	 * Register Online User widget controls.
@@ -73,11 +62,10 @@ class CBXOnlineElementorWidget extends \Elementor\Widget_Base {
 	 * @access protected
 	 */
 	protected function register_controls() {
-
 		$this->start_controls_section(
 			'section_cbxuseronline',
 			[
-				'label' => esc_html__( 'CBX Online User ', 'cbxuseronline' ),
+				'label' => esc_html__( 'Current Online User', 'cbxuseronline' ),
 			]
 		);
 
@@ -196,6 +184,29 @@ class CBXOnlineElementorWidget extends \Elementor\Widget_Base {
 		$this->end_controls_section();
 	}
 
+
+
+
+
+
+
+	/**
+	 * Get widget categories.
+	 *
+	 * Retrieve the widget categories.
+	 *
+	 * @return array Widget categories.
+	 * @since  1.0.9
+	 * @access public
+	 *
+	 */
+	public function get_categories() {
+		return [ 'cbxuseronline' ];
+	}
+
+
+
+
 	/**
 	 * @param  int  $value
 	 *
@@ -236,7 +247,7 @@ class CBXOnlineElementorWidget extends \Elementor\Widget_Base {
 		$mobile           = $atts['mobile'] = isset( $settings['cbxuseronline_mobile'] ) ? $this->yes_no_to_10( $settings['cbxuseronline_mobile'] ) : 0;
 
 
-		$atts = apply_filters( 'cbxuseronline_shortcode_builder_elementor_attr', $atts, $settings );
+		$atts = apply_filters( 'cbxuseronline_currentonline_shortcode_builder_elementor_attr', $atts, $settings );
 
 		$attr_html = '';
 
@@ -245,13 +256,5 @@ class CBXOnlineElementorWidget extends \Elementor\Widget_Base {
 		}
 
 		echo do_shortcode( '[cbxuseronline ' . $attr_html . ']' );
-
-
 	}//end method render
-
-	protected function _content_template() {
-
-	}//end method _content_template
-
-
-}//end class CBXOnlineElementorWidget
+}//end class CBXUserOnlineCurrentOnlineElementorWidget

@@ -17,7 +17,6 @@
 		};
 
 		$('.setting-color-picker-wrapper').each(function (index, element) {
-
 			var $color_field_wrap = $(element);
 
 			var $color_field      = $color_field_wrap.find('.setting-color-picker');
@@ -119,8 +118,9 @@
 			$element.find('.selecttwo-select').select2({
 				placeholder: cbxuseronline_setting.please_select,
 				allowClear : false,
-				theme      : 'default select2-container--cbx',
-				//dropdownParent: $(element),
+				//theme      : 'default select2-container--cbx',
+				theme      : 'default',
+				dropdownParent: $(element),
 				searchInputPlaceholder: cbxuseronline_setting.search_text
 			});
 		});
@@ -217,12 +217,9 @@
 
 			$('.setting-select-nav').val(activetab_whash);
 			$('.setting-select-nav').trigger('change');
-
-
 		}
 		else{
 			//what to do if null or first time
-
 		}
 
 		$('.wpsa-browse').on('click', function (event) {
@@ -294,9 +291,6 @@
 					$tr.attr('data-is-closed', 0);
 				}
 			});
-
-
-
 
 			$form_table.on('click', '.setting_heading', function (evt) {
 				evt.preventDefault();
@@ -395,9 +389,9 @@
 			placeholder: 'checkbox_field_placeholder'
 		});
 
-		$("#cbxuseronline_resetinfo_wrap").on(
+		$('#cbxuseronline_resetinfo_wrap').on(
 			'click',
-			".cbxuseronline_setting_options_check_action_call",
+			'.cbxuseronline_setting_options_check_action_call',
 			function (e) {
 				e.preventDefault();
 
@@ -406,14 +400,14 @@
 			}
 		);
 
-		$("#cbxuseronline_resetinfo_wrap").on(
+		$('#cbxuseronline_resetinfo_wrap').on(
 			'click',
-			".cbxuseronline_setting_options_check_action_ucall",
+			'.cbxuseronline_setting_options_check_action_ucall',
 			function (e) {
 				e.preventDefault();
 
 				var $this = $(this);
-				$("#cbxuseronline_resetinfo_wrap").find(':checkbox').prop("checked", false);
+				$('#cbxuseronline_resetinfo_wrap').find(':checkbox').prop('checked', false);
 			}
 		);
 

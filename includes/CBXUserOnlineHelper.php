@@ -1,18 +1,5 @@
 <?php
-
-/**
- * The file that defines the helper plugin class
- *
- * A class definition that includes attributes and functions used across both the
- * public-facing side of the site and the admin area.
- *
- * @link       https://codeboxr.com
- * @since      1.0.0
- *
- * @package    CBXUserOnline
- * @subpackage CBXUserOnline/includes
- */
-
+//phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 
 /**
  * The helper plugin class.
@@ -40,19 +27,21 @@ class CBXUserOnlineHelper {
 
 		require_once( ABSPATH . "wp-admin/includes/upgrade.php" );
 
-
 		$sql = "CREATE TABLE $user_online_table (
-          `timestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-		  `user_type` varchar( 20 ) NOT NULL default 'guest',
-		  `userid` varchar ( 25 ) NOT NULL default '',
-		  `user_name` varchar( 250 ) NOT NULL default '',
-		  `user_ip` varchar( 39 ) NOT NULL default '',
-		  `user_agent` text NOT NULL,
-		  `page_title` text NOT NULL,
-		  `page_url` varchar( 255 ) NOT NULL default '',
-		  `referral` varchar( 255 ) NOT NULL default '',
-		  `mobile` tinyint(1 ) NOT NULL default '0'
-          ) $charset_collate;";
+			    `timestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			    `user_type` varchar(20) NOT NULL DEFAULT 'guest',
+			    `userid` varchar(25) NOT NULL DEFAULT '',
+			    `user_name` varchar(250) NOT NULL DEFAULT '',
+			    `user_ip` varchar(39) NOT NULL DEFAULT '',
+			    `user_agent` text NOT NULL,
+			    `page_title` text NOT NULL,
+			    `page_url` varchar(255) NOT NULL DEFAULT '',
+			    `referral` varchar(255) NOT NULL DEFAULT '',
+			    `mobile` tinyint(1) NOT NULL DEFAULT '0',			
+			    KEY timestamp_idx (`timestamp`),
+			    KEY userid_idx (`userid`),
+			    KEY user_ip_idx (`user_ip`)
+			) $charset_collate;";
 
 
 		dbDelta( $sql );
@@ -71,7 +60,7 @@ class CBXUserOnlineHelper {
 	 * Get all  core tables list
 	 */
 	public static function getAllDBTablesList() {
-		$table_names                  = [];
+		$table_names = [];
 
 		$table_names['cbxuseronline'] = CBXUseronlineHelper::cbxuseronline_table_name();
 
@@ -131,29 +120,34 @@ class CBXUserOnlineHelper {
 		if ( is_admin() ) {
 			return;
 		}
+
 		if ( is_user_logged_in() ) {
 			return;
 		}
 
+		do_action('cbxuseronline_init_cookie_before');
 
-		$cookie_value = 'wpuseronlineguest-' . wp_rand( CBX_USERONLINE_RAND_MIN, CBX_USERONLINE_RAND_MAX );
-		if ( ! isset( $_COOKIE[ CBX_USERONLINE_COOKIE_NAME ] ) && empty( $_COOKIE[ CBX_USERONLINE_COOKIE_NAME ] ) ) {
+		$init_cookie = apply_filters('cbxuseronline_init_cookie', true);
 
-			setcookie( CBX_USERONLINE_COOKIE_NAME, $cookie_value, CB_RATINGSYSTEM_COOKIE_EXPIRATION_30DAYS, SITECOOKIEPATH, COOKIE_DOMAIN );
-
-			//$_COOKIE var accepts immediately the value so it will be retrieved on page first load.
-			$_COOKIE[ CBX_USERONLINE_COOKIE_NAME ] = $cookie_value;
-
-		} elseif ( isset( $_COOKIE[ CBX_USERONLINE_COOKIE_NAME ] ) ) { //phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-
-
-			if ( substr( sanitize_text_field(wp_unslash($_COOKIE[ CBX_USERONLINE_COOKIE_NAME ])), 0, 17 ) != 'wpuseronlineguest' ) {
-				setcookie( CBX_USERONLINE_COOKIE_NAME, $cookie_value, CB_RATINGSYSTEM_COOKIE_EXPIRATION_30DAYS, SITECOOKIEPATH, COOKIE_DOMAIN );
+		if($init_cookie){
+			$cookie_value = 'wpuseronlineguest-' . wp_rand( CBXUSERONLINE_RAND_MIN, CBXUSERONLINE_RAND_MAX );
+			if ( ! isset( $_COOKIE[ CBXUSERONLINE_COOKIE_NAME ] ) && empty( $_COOKIE[ CBXUSERONLINE_COOKIE_NAME ] ) ) {
+				setcookie( CBXUSERONLINE_COOKIE_NAME, $cookie_value, CBXUSERONLINE_COOKIE_EXPIRATION_30DAYS, SITECOOKIEPATH, COOKIE_DOMAIN );
 
 				//$_COOKIE var accepts immediately the value so it will be retrieved on page first load.
-				$_COOKIE[ CBX_USERONLINE_COOKIE_NAME ] = $cookie_value;
+				$_COOKIE[ CBXUSERONLINE_COOKIE_NAME ] = $cookie_value;
+
+			} elseif ( isset( $_COOKIE[ CBXUSERONLINE_COOKIE_NAME ] ) ) { //phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+				if ( substr( sanitize_text_field( wp_unslash( $_COOKIE[ CBXUSERONLINE_COOKIE_NAME ] ) ), 0, 17 ) != 'wpuseronlineguest' ) {
+					setcookie( CBXUSERONLINE_COOKIE_NAME, $cookie_value, CBXUSERONLINE_COOKIE_EXPIRATION_30DAYS, SITECOOKIEPATH, COOKIE_DOMAIN );
+
+					//$_COOKIE var accepts immediately the value so it will be retrieved on page first load.
+					$_COOKIE[ CBXUSERONLINE_COOKIE_NAME ] = $cookie_value;
+				}
 			}
 		}
+
+		do_action('cbxuseronline_init_cookie_after');
 	}//end method init_cookie
 
 	/**
@@ -163,9 +157,9 @@ class CBXUserOnlineHelper {
 	 */
 	public static function get_ipaddress() {
 		if ( empty( $_SERVER["HTTP_X_FORWARDED_FOR"] ) ) {
-			$ip_address = isset($_SERVER["REMOTE_ADDR"])? sanitize_text_field(wp_unslash($_SERVER["REMOTE_ADDR"])) : '';
+			$ip_address = isset( $_SERVER["REMOTE_ADDR"] ) ? sanitize_text_field( wp_unslash( $_SERVER["REMOTE_ADDR"] ) ) : '';
 		} else {
-			$ip_address = isset($_SERVER["HTTP_X_FORWARDED_FOR"])? sanitize_text_field(wp_unslash($_SERVER["HTTP_X_FORWARDED_FOR"])) : '';
+			$ip_address = isset( $_SERVER["HTTP_X_FORWARDED_FOR"] ) ? sanitize_text_field( wp_unslash( $_SERVER["HTTP_X_FORWARDED_FOR"] ) ) : '';
 		}
 
 		if ( strpos( $ip_address, ',' ) !== false ) {
@@ -211,7 +205,7 @@ class CBXUserOnlineHelper {
 			'Become.com'    => 'become.com',
 			'Baidu'         => 'baidu',
 			'Yandex'        => 'yandex',
-			'Amazon'        => 'amazonaws.com',
+			'Amazon'        => 'amazonaws.com',//phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent
 			'Ahrefs'        => 'AhrefsBot',
 			'Yandex Bot'    => 'YandexBot' //added new
 		];
@@ -223,7 +217,7 @@ class CBXUserOnlineHelper {
 	public static function get_referral() {
 		$referral = '';
 		if ( isset( $_SERVER['HTTP_REFERER'] ) ) {
-			$referral = sanitize_text_field( wp_unslash($_SERVER['HTTP_REFERER']) );
+			$referral = sanitize_text_field( wp_unslash( $_SERVER['HTTP_REFERER'] ) );
 		} else {
 			$referral = '';
 		}
@@ -241,7 +235,7 @@ class CBXUserOnlineHelper {
 	public static function get_useragent() {
 		$user_agent = '';
 		if ( isset( $_SERVER['HTTP_USER_AGENT'] ) ) {
-			$user_agent = sanitize_text_field( wp_unslash($_SERVER['HTTP_USER_AGENT']) );
+			$user_agent = sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) );
 		} else {
 			$user_agent = '';
 		}
@@ -276,7 +270,7 @@ class CBXUserOnlineHelper {
 	public static function is_mobile_deprecated() {
 
 		$user_agent = strtolower( CBXUseronlineHelper::get_useragent() );
-		$accept = isset($_SERVER['HTTP_ACCEPT'])? strtolower( sanitize_text_field(wp_unslash($_SERVER['HTTP_ACCEPT'])) ) : '';
+		$accept     = isset( $_SERVER['HTTP_ACCEPT'] ) ? strtolower( sanitize_text_field( wp_unslash( $_SERVER['HTTP_ACCEPT'] ) ) ) : '';
 
 		if (
 			0
@@ -796,13 +790,16 @@ class CBXUserOnlineHelper {
 
 		$where = '';
 		if ( $page != '' ) {
-
 			$where = $wpdb->prepare( ' WHERE page_url = %s ', $page );
 		}
 
 
-		//phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$userdata = $wpdb->get_results( "SELECT * FROM $cbxuseronline_tablename $where ORDER BY timestamp DESC" );
+		//phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
+		$userdata = $wpdb->get_results(
+			"SELECT * FROM `" . esc_sql( $cbxuseronline_tablename ) . "` $where ORDER BY timestamp DESC"
+		);
+		//phpcs:enable
+		//$userdata = $wpdb->get_results( "SELECT * FROM $cbxuseronline_tablename $where ORDER BY timestamp DESC" );
 
 		$userdata_group = [];
 
@@ -828,8 +825,6 @@ class CBXUserOnlineHelper {
 		//usercount
 		if ( $count ) {
 			$user_count = isset( $userdata['count'] ) ? absint( $userdata['count'] ) : 0;
-
-
 			$output_online_count .= CBXUseronlineHelper::get_correct_plugral_text( $user_count, __( 'Total <strong>%</strong> users', 'cbxuseronline' ), __( 'Total <strong>%</strong> user', 'cbxuseronline' ) );
 		}
 
@@ -839,14 +834,10 @@ class CBXUserOnlineHelper {
 			$members_count = sizeof( $members );
 
 			if ( $output_online_count_parts != '' && $member_count == 1 ) {
-
 				$output_online_count_parts .= ',';
-
 			}
 
-
 			$output_online_count_parts .= CBXUseronlineHelper::get_correct_plugral_text( $members_count, __( ' <strong>%</strong> members', 'cbxuseronline' ), __( ' <strong>%</strong> member', 'cbxuseronline' ) );
-
 
 		}
 
@@ -893,7 +884,7 @@ class CBXUserOnlineHelper {
 		if ( $mostuseronline ) {
 			$mostuser = get_option( 'cbxuseronline_mostonline', [] );
 
-			//write_log($mostuser);
+
 
 			$mostuser_count = isset( $mostuser['count'] ) ? intval( $mostuser['count'] ) : 0;
 			$mostuser_date  = isset( $mostuser['date'] ) ? sanitize_text_field( $mostuser['date'] ) : '';
@@ -901,8 +892,8 @@ class CBXUserOnlineHelper {
 
 			$mysql_date = false;
 
-			$date_format      = esc_html( get_option( 'date_format', __( 'F j, Y' ) ) ); //phpcs:ignore WordPress.WP.I18n.MissingArgDomain
-			$time_format      = esc_html( get_option( 'time_format', __( 'g:i a' ) ) );  //phpcs:ignore WordPress.WP.I18n.MissingArgDomain
+			$date_format = esc_html( get_option( 'date_format', __( 'F j, Y' ) ) ); //phpcs:ignore WordPress.WP.I18n.MissingArgDomain
+			$time_format = esc_html( get_option( 'time_format', __( 'g:i a' ) ) );  //phpcs:ignore WordPress.WP.I18n.MissingArgDomain
 			/* translators: 1: Date 2. Tim */
 			$formatted_string = sprintf( esc_html_x( '%1$s @ %2$s', 'Date @ time', 'cbxuseronline' ), $date_format, $time_format );
 
@@ -915,8 +906,8 @@ class CBXUserOnlineHelper {
 			//if ( $mysql_date ) {
 			//	$mostuser_date = mysql2date( $formatted_string, $mostuser_date, true );
 			//} else {
-				//$mostuser_date = date_i18n( $formatted_string, strtotime( $mostuser_date ) );
-				$mostuser_date = date_i18n( $formatted_string, $mostuser_date );
+			//$mostuser_date = date_i18n( $formatted_string, strtotime( $mostuser_date ) );
+			$mostuser_date = date_i18n( $formatted_string, $mostuser_date );
 			//}
 
 
@@ -937,11 +928,11 @@ class CBXUserOnlineHelper {
 				$mobile_label_class = '';
 
 				if ( $mobile ) {
-					$mobile_label = '<span class="cbxuseronline_' . ( ( $member->mobile ) ? 'mobile' : 'desktop' ) . ' ' . apply_filters( 'mobile_label_class', $mobile_label_class, $atts ) . '">&nbsp;</span>';
+					$mobile_label = '<span class="cbxuseronline_' . ( ( $member->mobile ) ? 'mobile' : 'desktop' ) . ' ' . apply_filters( 'cbxuseronline_mobile_label_class', $mobile_label_class, $atts ) . '">&nbsp;</span>';
 				}
 
 				$memberlist_css_class = 'cbxuseronline_memberlist_item';
-				$memberlist_css_class = apply_filters( 'memberlist_css_class', $memberlist_css_class, $atts );
+				$memberlist_css_class = apply_filters( 'cbxuseronline_memberlist_css_class', $memberlist_css_class, $atts );
 
 				$member_name = apply_filters( 'cbxuseronline_memberitemname', $member->user_name, $atts );
 
@@ -1057,8 +1048,12 @@ class CBXUserOnlineHelper {
 
 		$where = $wpdb->prepare( ' WHERE userid = %d ', absint( $user_id ) );
 
-		//phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$data = $wpdb->get_row( "SELECT * FROM $user_online_table $where" );
+		//phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$data = $wpdb->get_row(
+			"SELECT * FROM `" . esc_sql( $user_online_table ) . "` $where"
+		);
+		//phpcs:enable
+		//$data = $wpdb->get_row( "SELECT * FROM $user_online_table $where" );
 		if ( $data !== null && is_object( $data ) ) {
 			$user_online = true;
 		}
@@ -1279,19 +1274,33 @@ class CBXUserOnlineHelper {
 	/**
 	 * Check if a table exists in the WordPress database.
 	 *
-	 * @param string $table_name The name of the table to check (without the WordPress table prefix).
+	 * @param  string  $table_name  The name of the table to check (without the WordPress table prefix).
+	 *
 	 * @return bool True if the table exists, false otherwise.
 	 */
-	public static function does_table_exist($table_name) {
+	public static function does_table_exist( $table_name ) {
 		global $wpdb;
 
 		// Add the WordPress table prefix to the table name
 		$full_table_name = $wpdb->prefix . $table_name;
 
 		// Query to check if the table exists
-		$table_exists = $wpdb->get_var($wpdb->prepare("SHOW TABLES LIKE %s", $full_table_name)); //phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$table_exists = $wpdb->get_var( $wpdb->prepare( "SHOW TABLES LIKE %s", $full_table_name ) ); //phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
 		// Return true if the table exists, false otherwise
-		return ($table_exists === $full_table_name);
+		return ( $table_exists === $full_table_name );
 	}//end method does_table_exist
+
+	/**
+	 * Integration of Cookie Consent plugins
+	 *
+	 * @return array
+	 */
+	public static function cookie_content_plugins() {
+		$cookie_plugins = [
+			'no' => esc_html__( 'None(Default)', 'cbxuseronline' ),
+		];
+
+		return apply_filters( 'cbxuseronline_cookie_plugins', $cookie_plugins );
+	}//end method cookie_content_plugins
 }//end class CBXUseronlineHelper

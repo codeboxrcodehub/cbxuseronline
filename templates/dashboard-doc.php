@@ -1,4 +1,5 @@
 <?php
+//phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 /**
  * This template provides the support page of the plugin
  *
@@ -45,11 +46,6 @@ $doc_url    = CBXUseronlineHelper::url_utmy( 'https://codeboxr.com/doc/cbxuseron
         <div class="row">
             <div class="col-6">
                 <div class="cbx-backend-card">
-                    <div class="header">
-                        <div class="text">
-                            <h2><?php esc_attr_e( 'Get Free & Pro Addons', 'cbxuseronline' ); ?></h2>
-                        </div>
-                    </div>
                     <div class="content">
                         <div class="row">
                             <div class="col-12">
@@ -57,14 +53,14 @@ $doc_url    = CBXUseronlineHelper::url_utmy( 'https://codeboxr.com/doc/cbxuseron
                                     <div class="feature-card-body static">
                                         <div class="feature-card-header">
                                             <a href="<?php echo esc_url( $plugin_url ); ?>" target="_blank">
-												<?php $image_url = 'https://codeboxr.com/wp-content/uploads/productshots/8173-profile.png'; ?>
+												<?php $image_url = 'https://codeboxr.com/wp-content/uploads/productshots/8173-profile.webp'; ?>
                                                 <?php //phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage ?>
-                                                <img src="<?php echo esc_url( $image_url ); ?>" alt="Pro features for CBX Tour plugin"/>
+                                                <img src="<?php echo esc_url( CBXUSERONLINE_PLUGIN_ROOT_URL . 'assets/images/8173-profile.webp' ); ?>" alt="CBX User Online plugin thumb"/>
                                             </a>
                                         </div>
                                         <div class="feature-card-description">
-                                            <h3><a href="<?php echo esc_url( $plugin_url ); ?>" target="_blank">CBX User Online & Last Login Pro addon</a></h3>
-                                            <p>Pro features for CBX User Online & Last Login</p>
+                                            <h3><a href="<?php echo esc_url( $plugin_url ); ?>" target="_blank">CBX User Online & Last Login for WordPress</a></h3>
+                                            <p>This WordPress plugin helps to show online users. Members, Guests, and Bots can be tracked along with their counts and most users online statistics. This plugin also helps to record user’s last login time, IP address, and device information.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -80,34 +76,34 @@ $doc_url    = CBXUseronlineHelper::url_utmy( 'https://codeboxr.com/doc/cbxuseron
                         </div>
                     </div>
                     <div class="content">
-                        <div class="cbx-backend-settings-row">
-                            <p>
-                                Version - 1.3.5
-                            </p>
-                            <ul>
-                                <li>[updated] WordPress 6.8 compatible</li>
-                                <li>[fixed] Most user online counter section year wrong error fixed</li>
-                                <li>[updated] Pro Addon V1.1.7 released</li>
-                            </ul>
-                        </div>
-                        <div class="cbx-backend-settings-row">
-                            <p>
-                                Version - 1.3.4
-                            </p>
-                            <ul>
-                                <li>[updated] WordPress 6.7.2 compatible</li>
-                                <li>[updated] Plugin dashboard style updated</li>
-                                <li>[updated] Pro Addon V1.1.6 released</li>
-                            </ul>
-                        </div>
-                        <div class="cbx-backend-settings-row">
-                            <p>
-                                Version - 1.3.3
-                            </p>
-                            <ul>
-                                <li>[updated] Pro Addon V1.1.5 released</li>
-                                <li>[updated] Dashboard plugin support page html markup fixed for changelogs</li>
-                            </ul>
+                        <div class="releases">
+                            <div class="release">
+                                <h3>Version 2.0.0</h3>
+                                <ul>
+                                    <li class="improvements">[improved] Improved Classic, Elementor and Bakery Widgets.</li>
+                                    <li class="new">Added index to db table for better performance for online user.</li>
+                                    <li class="updated">Hooks improved.</li>
+                                    <li class="updated">WordPress 7.1 compatible.</li>
+                                    <li class="updated">Plugin check 2.1.0 compatible.</li>
+                                    <li class="new">Pro addon 1.1.8 released.</li>
+                                </ul>
+                            </div>
+                            <div class="release">
+                                <h3>Version 1.3.5</h3>
+                                <ul>
+                                    <li class="updated">WordPress 6.8 compatible.</li>
+                                    <li class="fixed">Most user online counter section year wrong error fixed.</li>
+                                    <li class="updated">Pro Addon V1.1.7 released.</li>
+                                </ul>
+                            </div>
+                            <div class="release">
+                                <h3>Version 1.3.4</h3>
+                                <ul>
+                                    <li class="updated">WordPress 6.7.2 compatible.</li>
+                                    <li class="updated">Plugin dashboard style updated.</li>
+                                    <li class="updated">Pro Addon V1.1.6 released.</li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -118,36 +114,34 @@ $doc_url    = CBXUseronlineHelper::url_utmy( 'https://codeboxr.com/doc/cbxuseron
                         </div>
                     </div>
                     <div class="content">
-                        <div class="cbx-backend-settings-row">
-                            <p>
-                                Version - 1.1.7
-                            </p>
-                            <ul>
-                                <li>[updated] Style improvement for dashboard display</li>
-                                <li>[updated] WordPress 6.8 compatible</li>
-                                <li>[updated] Core plugin V1.3.5 released</li>
-                            </ul>
-                        </div>
-                        <div class="cbx-backend-settings-row">
-                            <p>
-                                Version - 1.1.6
-                            </p>
-                            <ul>
-                                <li>[fixed] Plugin update checker warning fixed</li>
-                                <li>[updated] Plugin dashboard style updated</li>
-                                <li>[updated] WordPress 6.7.2 compatible</li>
-                                <li>[updated] Core plugin V1.3.4 released</li>
-                            </ul>
-                        </div>
-                        <div class="cbx-backend-settings-row">
-                            <p>
-                                Version - 1.1.5
-                            </p>
-                            <ul>
-                                <li>[fixed] Fixed the Ipstack api service bug</li>
-                                <li>[improvement] Login history excel export now shows warning if phpexcel library is not installed and improved the export feature</li>
-                                <li>[improvement] Dashboard login history display improved</li>
-                            </ul>
+                        <div class="releases">
+                            <div class="release">
+                                <h3>Version 1.1.8</h3>
+                                <ul>
+                                    <li class="improvements">[improved] Improved Classic, Elementor and Bakery Widgets.</li>
+                                    <li class="new">Added index to db table for better performance for login history.</li>
+                                    <li class="updated">WordPress 7.1 compatible.</li>
+                                    <li class="updated">Core plugin V2.0.0 released.</li>
+                                    <li class="updated">Plugin check V2.1.0 compatible.</li>
+                                </ul>
+                            </div>
+                            <div class="release">
+                                <h3>Version 1.1.7</h3>
+                                <ul>
+                                    <li class="updated">Style improvement for dashboard display.</li>
+                                    <li class="updated">WordPress 6.8 compatible.</li>
+                                    <li class="updated">Core plugin V1.3.5 released.</li>
+                                </ul>
+                            </div>
+                            <div class="release">
+                                <h3>Version 1.1.6</h3>
+                                <ul>
+                                    <li class="fixed">Plugin update checker warning fixed.</li>
+                                    <li class="updated">Plugin dashboard style updated.</li>
+                                    <li class="updated">WordPress 6.7.2 compatible.</li>
+                                    <li class="updated">Core plugin V1.3.4 released.</li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -209,6 +203,74 @@ $doc_url    = CBXUseronlineHelper::url_utmy( 'https://codeboxr.com/doc/cbxuseron
                         </div>
                     </div>
                 </div>
+                <div class="cbx-backend-card dashboard-hrm-erp">
+                    <div class="header">
+                        <div class="text">
+                            <h2><?php esc_html_e( 'New Plugins: HRM & ERP ', 'cbxuseronline' ); ?></h2>
+                        </div>
+                    </div>
+                    <div class="content">
+                        <div class="cbx-backend-settings-row">
+                            <ul>
+                                <li>
+                                    <a rel="external" target="_blank"
+                                       href="https://comforterp.com/product/comfort-accounting-accounting-solution-for-wordpress">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"
+                                                  fill="none" stroke="currentColor" stroke-width="1.8"
+                                                  stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        Comfort Accounting
+                                    </a>
+                                </li>
+                                <li>
+                                    <a rel="external" target="_blank"
+                                       href="https://comforterp.com/product/comfort-inventory-and-invoice-complete-invoice-plugin-for-wordpress">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M4 5h16v14H4zM4 9h16M8 5v4M12 13h5M8 13h1M8 17h1"
+                                                  fill="none" stroke="currentColor" stroke-width="1.8"
+                                                  stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        Comfort Inventory &amp; Invoice
+                                    </a>
+                                </li>
+                                <li>
+                                    <a rel="external" target="_blank"
+                                       href="https://comforthrm.com/product/comfort-resume-wordpress-resume-builder-plugin">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4"
+                                                  fill="none" stroke="currentColor" stroke-width="1.8"
+                                                  stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        Comfort Resume
+                                    </a>
+                                </li>
+                                <li>
+                                    <a rel="external" target="_blank"
+                                       href="https://comforthrm.com/product/comfort-job-wordpress-job-board-plugin">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M4 7h16v13H4zM9 7V5h6v2M4 11h16M10 11v3h4v-3"
+                                                  fill="none" stroke="currentColor" stroke-width="1.8"
+                                                  stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        Comfort Job Board
+                                    </a>
+                                </li>
+                                <li>
+                                    <a rel="external" target="_blank"
+                                       href="https://comforthrm.com/product/comfort-job-application-plugin-for-wordpress">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h6M9 16h4"
+                                                  fill="none" stroke="currentColor" stroke-width="1.8"
+                                                  stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        Comfort Job Application
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
                 <div class="cbx-backend-card dashboard-wp-plugin">
                     <div class="header">
                         <div class="text">
@@ -225,11 +287,10 @@ $doc_url    = CBXUseronlineHelper::url_utmy( 'https://codeboxr.com/doc/cbxuseron
 							'https://codeboxr.com/product/cbx-currency-converter-for-wordpress/'                  => 'CBX Currency Converter',
 							'https://codeboxr.com/product/cbx-email-logger-for-wordpress/'                        => 'CBX Email SMTP & Logger',
 							'https://codeboxr.com/product/cbx-petition-for-wordpress/'                            => 'CBX Petition',
-							'https://codeboxr.com/product/cbx-accounting/'                                        => 'CBX Accounting',
 							'https://codeboxr.com/product/cbx-poll-for-wordpress/'                                => 'CBX Poll',
 							'https://codeboxr.com/product/cbx-multi-criteria-rating-review-for-wordpress/'        => 'CBX Multi Criteria Rating & Review',
-							//'https://codeboxr.com/product/cbx-user-online-for-wordpress/'                         => 'CBX User Online & Last Login',
-							'https://codeboxr.com/product/woocommerce-product-dropdown-field-for-contact-form7/'  => 'Woocommerce Product Dropdown field for Contact Form7',
+							'https://codeboxr.com/product/comfort-restaurant-booking-for-wordpress/'        => 'Comfort Restaurant Booking',
+
 						];
 
 						foreach ( $top_plugins as $link => $title ) {

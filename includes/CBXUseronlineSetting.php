@@ -1,4 +1,9 @@
 <?php
+// If this file is called directly, abort.
+if ( ! defined( 'WPINC' ) ) {
+    die;
+}
+
 /**
  * weDevs Settings API wrapper class
  *
@@ -949,7 +954,7 @@ if ( ! class_exists( 'CBXUseronlineSetting' ) ):
 
 			$user_count = isset( $userdata['count'] ) ? intval( $userdata['count'] ) : 0;
 
-			$output_online_count = CBXUseronlineHelper::get_correct_plugral_text( $user_count, __( 'Total <strong>%</strong> users', 'cbxuseronline' ), __( 'Total <strong>%</strong> user', 'cbxuseronline' ) );
+			$output_online_count = CBXUseronlineHelper::get_correct_plugral_text( $user_count, wp_kses(__( 'Total <strong>%</strong> users', 'cbxuseronline' ), ['strong' => []]), wp_kses(__( 'Total <strong>%</strong> user', 'cbxuseronline' ), ['strong' => []]) );
 
 
 			$members       = isset( $userdata['users_bygroup']['user'] ) ? $userdata['users_bygroup']['user'] : [];
@@ -959,7 +964,7 @@ if ( ! class_exists( 'CBXUseronlineSetting' ) ):
 				$output_online_count_parts .= ',';
 			}
 
-			$output_online_count_parts .= CBXUseronlineHelper::get_correct_plugral_text( $members_count, __( ' <strong>%</strong> members', 'cbxuseronline' ), __( ' <strong>%</strong> member', 'cbxuseronline' ) );
+			$output_online_count_parts .= CBXUseronlineHelper::get_correct_plugral_text( $members_count, wp_kses(__( ' <strong>%</strong> members', 'cbxuseronline' ), ['strong' => []]), wp_kses(__( ' <strong>%</strong> member', 'cbxuseronline' ), ['strong' => []]) );
 
 
 			$guest        = isset( $userdata['users_bygroup']['guest'] ) ? $userdata['users_bygroup']['guest'] : [];
@@ -971,7 +976,7 @@ if ( ! class_exists( 'CBXUseronlineSetting' ) ):
 			}
 
 
-			$output_online_count_parts .= CBXUseronlineHelper::get_correct_plugral_text( $guests_count, __( ' <strong>%</strong> guests', 'cbxuseronline' ), __( ' <strong>%</strong> guest', 'cbxuseronline' ) );
+			$output_online_count_parts .= CBXUseronlineHelper::get_correct_plugral_text( $guests_count, wp_kses(__( ' <strong>%</strong> guests', 'cbxuseronline' ), ['strong' => []]), wp_kses(__( ' <strong>%</strong> guest', 'cbxuseronline' ), ['strong' => []]) );
 
 
 			$bot        = isset( $userdata['users_bygroup']['bot'] ) ? $userdata['users_bygroup']['bot'] : [];
@@ -982,10 +987,10 @@ if ( ! class_exists( 'CBXUseronlineSetting' ) ):
 				$output_online_count_parts .= ',';
 			}
 
-			$output_online_count_parts .= CBXUseronlineHelper::get_correct_plugral_text( $bots_count, __( ' <strong>%</strong> bots', 'cbxuseronline' ), __( ' <strong>%</strong> bot', 'cbxuseronline' ) );
+			$output_online_count_parts .= CBXUseronlineHelper::get_correct_plugral_text( $bots_count, wp_kses(__( ' <strong>%</strong> bots', 'cbxuseronline' ), ['strong' => []]), wp_kses(__( ' <strong>%</strong> bot', 'cbxuseronline' ), ['strong' => []]) );
 
 			if ( $output_online_count_parts != '' ) {
-				$output_online_count .= esc_html__( ' including', 'cbxuseronline' );
+				$output_online_count .= ' '.esc_html__( 'including', 'cbxuseronline' );
 				$output_online_count .= $output_online_count_parts;
 			}
 

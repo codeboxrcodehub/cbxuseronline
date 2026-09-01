@@ -1,4 +1,8 @@
 <?php
+// If this file is called directly, abort.
+if ( ! defined( 'WPINC' ) ) {
+	die;
+}
 
 /**
  * The file that defines the custom functions of the plugin
@@ -71,7 +75,7 @@ if ( ! function_exists( 'cbxuseronline_icon_path' ) ) {
 	 * @since 1.0.0
 	 */
 	function cbxuseronline_icon_path() {
-		$directory = trailingslashit( CBX_USERONLINE_PLUGIN_ROOT_PATH ) . 'assets/icons/';
+		$directory = trailingslashit( CBXUSERONLINE_PLUGIN_ROOT_PATH ) . 'assets/icons/';
 
 		return apply_filters( 'cbxuseronline_icon_path', $directory );
 	}//end method cbxuseronline_icon_path

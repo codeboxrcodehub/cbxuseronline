@@ -4,29 +4,30 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-
-class CBXOnlineWPBWidget extends WPBakeryShortCode {
+/**
+ * WP Bakery widget
+ */
+class CBXUserOnlineCurrentOnlineVCWidget extends WPBakeryShortCode {
 
 	/**
 	 * CBXOnlineWPBWidget constructor.
 	 */
 	public function __construct() {
-		add_action( 'init', [ $this, 'cbx_user_online_mapping' ], 12 );
+		add_action( 'init', [ $this, 'map_params' ], 12 );
 	}// /end of constructor
 
 
 	/**
 	 * Element Mapping
 	 */
-	public function cbx_user_online_mapping() {
-
+	public function map_params() {
 		// Map the block with vc_map()
 		vc_map( [
-			"name"        => esc_html__( "Online User", 'cbxuseronline' ),
-			"description" => esc_html__( "This widget shows online users based on widget setting",
+			"name"        => esc_html__( "CBX Online: Current Online User", 'cbxuseronline' ),
+			"description" => esc_html__( "This widget shows current online users based on widget setting.",
 				'cbxuseronline' ),
 			"base"        => "cbxuseronline",
-			"icon"        => CBX_USERONLINE_PLUGIN_ROOT_URL . 'assets/images/widget_icons/useronline-icon.svg',
+			"icon"        => CBXUSERONLINE_PLUGIN_ROOT_URL . 'assets/images/widget_icons/useronline-icon.svg',
 			"category"    => esc_html__( 'CBX User Online', 'cbxuseronline' ),
 			"params"      => [
 				[
@@ -132,6 +133,6 @@ class CBXOnlineWPBWidget extends WPBakeryShortCode {
 			]
 		] );
 	}
-}// end class CBXOnlineWPBWidget
+}// end class CBXUserOnlineCurrentOnlineVCWidget
 
-new CBXOnlineWPBWidget();
+new CBXUserOnlineCurrentOnlineVCWidget();

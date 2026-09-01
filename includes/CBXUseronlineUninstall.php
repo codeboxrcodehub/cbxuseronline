@@ -36,8 +36,13 @@ class CBXUseronlineUninstall {
 			//for multi site
 			global $wpdb;
 
-			//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
-			$blog_ids = $wpdb->get_col( "SELECT blog_id FROM $wpdb->blogs" );
+			//phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
+			$blog_ids = $wpdb->get_col(
+				"SELECT blog_id FROM `" . esc_sql( $wpdb->blogs ) . "`"
+			);
+			//phpcs:enable
+
+			//$blog_ids = $wpdb->get_col( "SELECT blog_id FROM $wpdb->blogs" );
 			$original_blog_id = get_current_blog_id();
 
 			foreach ( $blog_ids as $blog_id )   {
@@ -56,6 +61,7 @@ class CBXUseronlineUninstall {
 	 * @return void
 	 */
 	public static function uninstall_tasks() {
+		//phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		if ( ! current_user_can( 'activate_plugins' ) ) {
 			return;
 		}
@@ -103,8 +109,12 @@ class CBXUseronlineUninstall {
 				global $wpdb;
 
 				foreach ($table_names as $table_name){
-					//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-					$query_result = $wpdb->query(  "DROP TABLE IF EXISTS {$table_name}");
+					//phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					$query_result = $wpdb->query(
+						"DROP TABLE IF EXISTS `" . esc_sql( $table_name ) . "`"
+					);
+					//phpcs:enable
+					//$query_result = $wpdb->query(  "DROP TABLE IF EXISTS {$table_name}");
 				}
 
 				do_action('cbxuseronline_plugin_tables_deleted_after', $table_names);

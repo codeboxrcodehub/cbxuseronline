@@ -1,13 +1,13 @@
 ===  CBX User Online & Last Login ===
 Contributors: codeboxr, manchumahara
-Tags: wordpress user online,useronline,bbpress,buddypress,last login
+Tags: user online,online users,last login,user tracking,buddypress
 Requires at least: 5.3
-Tested up to: 6.8
-Stable tag: 1.3.5
+Tested up to: 7.1
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Shows online users based on cookie for guest and session for registered user. It also records the last login of user.
+Shows online users, tracks guest and registered users, and records last login activity on your WordPress site.
 
 == Description ==
 
@@ -144,6 +144,14 @@ Cookie name is "cbxuseronline-cookie", value is created dynamically
 
 
 == Changelog ==
+= 2.0.0 =
+* [improved] Improved Classic, Elementor and Bakery Widgets
+* [new] Added index to db table for better performance for online user
+* [updated] Hooks improved
+* [updated] WordPress 7.1 compatible
+* [updated] Plugin check 2.1.0 compatible
+* [new] Pro addon 1.1.8 released
+
 = 1.3.5 =
 * [updated] WordPress 6.8 compatible
 * [fixed] Most user online counter section year wrong error fixed
@@ -153,85 +161,3 @@ Cookie name is "cbxuseronline-cookie", value is created dynamically
 * [updated] WordPress 6.7.2 compatible
 * [updated] Plugin dashboard style updated
 * [updated] Pro Addon V1.1.6 released
-
-= 1.3.3 =
-* [updated] Pro Addon V1.1.5 released
-* [updated] Dashboard plugin support page html markup fixed for changelogs
-
-= 1.3.2 =
-* [updated] Dashboard style improvement
-* [updated] Pro Addon V1.1.4 released
-* [updated] Plugin check plugin V1.4.0 compatible
-
-= 1.3.1 =
-* [new] New dashboard style
-* [new] Plugin check version V1.3.1 compatible
-* [updated] WordPress core V6.7.1 compatible
-* [new] SVG icon added everywhere
-* [updated] Pro Addon V1.1.3 released
-
-= 1.2.14 =
-* [improvement] WordPress 6.6.2 version compatible
-* [pro addon] Pro Addon V1.1.0 Released
-
-= 1.2.13 =
-* [new] Ignore new user role(s)
-* [bugfix] Setting reset database error fixed for table reset
-
-= 1.2.12 =
-* [improvement] Minor code improvement for security
-* [pro addon] Pro Addon V1.1.0 Released
-
-= 1.2.11 =
-* [improvement] Pro addon compatibility checked
-* [improvement] On plugin activation checking different condition is improved in terms of performance and memory usages
-* [pro addon] Pro Addon V1.0.16 Released
-
-= 1.2.10 =
-* [new] New uninstall method
-* [new] Settings Export/Import
-* [new] Full setting reset
-* [new] Sanitization and Escaping improved
-* [new] New documentation page
-* [pro addon] New pro addon released
-
-
-= 1.2.9 =
-* [improvement] Minor improvements
-* [pro addon] New pro addon released
-* [improvement] Dashboard revamped
-
-= 1.2.8 =
-* [improvement] Cookie doesn't init for cron pages to avoid php warning
-
-= 1.2.7 =
-* [improvement] Cookie init moved to 'init' hook.
-
-= 1.2.6 =
-* [Fixed] Plugin's dashboard url fixed from plugin listing page which was messed up in last release
-
-= 1.2.5 =
-* [Fixed] Classic widget now saves properly in block based widget
-* [improvement] Helps and Updates are added as sub menu under the main user online dashboard menu setting
-* [pro addon] New version of pro addon released and need core version 1.2.5 as minimum version required
-
-= 1.2.4 =
-* [new] added new static method to check if user online by user id, example: $is_user_online = CBXUseronlineHelper::is_user_online($user_id);
-* [improvement] Documentation updated
-
-= 1.2.3 =
-* [new] Add new help & doc page.
-* [improvement] Backend Dashboard UI improved.
-* [new] User login history feature in pro addon
-
-= 1.2.2 =
-* [Bug Fix] VC and Elementor widget minor improvement
-
-= 1.2.1 =
-* [Bug Fix] Doesn't show error or warning for theme or core upgrades.
-
-= 1.2.0 =
-* [Bug Fix] Shortcode output now returns, without echos, bug fixed !
-
-= 1.0.10 =
-* [Updated] Setting page online user listing now displays user's current browsing url and page title
