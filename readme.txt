@@ -3,7 +3,7 @@ Contributors: codeboxr, manchumahara
 Tags: user online,online users,last login,user tracking,buddypress
 Requires at least: 5.3
 Tested up to: 7.1
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -144,6 +144,9 @@ Cookie name is "cbxuseronline-cookie", value is created dynamically
 
 
 == Changelog ==
+= 2.0.1 =
+* [fixed] Pro addon compatibility check error fixed
+
 = 2.0.0 =
 * [improved] Improved Classic, Elementor and Bakery Widgets
 * [new] Added index to db table for better performance for online user

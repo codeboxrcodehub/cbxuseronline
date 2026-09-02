@@ -41,7 +41,7 @@ class CBXUserOnlineActivator {
 		}
 
 		//phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
-		if ( defined( 'CBXUSERONLINEPROADDON_PLUGIN_NAME' ) || in_array( 'cbxuseronlineproaddon/cbxuseronlineproaddon.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) )  ) {
+		if ( defined( 'CBXUSERONLINEPROADDON_PLUGIN_NAME' )) {
 			//plugin is activated
 
 			$plugin_version = CBXUSERONLINEPROADDON_PLUGIN_VERSION;

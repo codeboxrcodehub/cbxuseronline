@@ -860,7 +860,7 @@ class CBXUserOnlineAdmin {
 
 		//if the pro addon is active or installed
 		//phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
-		if (defined( 'CBXUSERONLINEPROADDON_PLUGIN_NAME' ) || in_array( 'cbxuseronlineproaddon/cbxuseronlineproaddon.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) ) {
+		if (defined( 'CBXUSERONLINEPROADDON_PLUGIN_NAME' )) {
 			//plugin is activated
 			/* translators: 1: Pro addon url 2. Pro addon version */
 			echo '<div style="border-left-color:#24bb64;" class="notice notice-success is-dismissible">';
