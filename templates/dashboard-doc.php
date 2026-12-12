@@ -78,6 +78,20 @@ $doc_url    = CBXUseronlineHelper::url_utmy( 'https://codeboxr.com/doc/cbxuseron
                     <div class="content">
                         <div class="releases">
                             <div class="release">
+                                <h3>Version 2.0.2</h3>
+                                <ul>
+                                    <li class="improvements">[improved] Improved WPBakery widgets.</li>
+                                    <li class="updated">WPBakery widgets are not compatible with WPBakery 9.0 or later.</li>
+                                    <li class="new">Pro addon 1.1.9 released.</li>
+                                </ul>
+                            </div>
+                            <div class="release">
+                                <h3>Version 2.0.1</h3>
+                                <ul>
+                                    <li class="fixed">Pro addon compatibility check error fixed.</li>
+                                </ul>
+                            </div>
+                            <div class="release">
                                 <h3>Version 2.0.0</h3>
                                 <ul>
                                     <li class="improvements">[improved] Improved Classic, Elementor and Bakery Widgets.</li>
@@ -96,14 +110,6 @@ $doc_url    = CBXUseronlineHelper::url_utmy( 'https://codeboxr.com/doc/cbxuseron
                                     <li class="updated">Pro Addon V1.1.7 released.</li>
                                 </ul>
                             </div>
-                            <div class="release">
-                                <h3>Version 1.3.4</h3>
-                                <ul>
-                                    <li class="updated">WordPress 6.7.2 compatible.</li>
-                                    <li class="updated">Plugin dashboard style updated.</li>
-                                    <li class="updated">Pro Addon V1.1.6 released.</li>
-                                </ul>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -115,6 +121,15 @@ $doc_url    = CBXUseronlineHelper::url_utmy( 'https://codeboxr.com/doc/cbxuseron
                     </div>
                     <div class="content">
                         <div class="releases">
+                            <div class="release">
+                                <h3>Version 1.1.9</h3>
+                                <ul>
+                                    <li class="new">Online users dedicated page redesigned.</li>
+                                    <li class="improvements">[improved] Improved WPBakery widgets.</li>
+                                    <li class="updated">WPBakery widgets are not compatible with WPBakery 9.0 or later.</li>
+                                    <li class="updated">Core plugin V2.0.2 released.</li>
+                                </ul>
+                            </div>
                             <div class="release">
                                 <h3>Version 1.1.8</h3>
                                 <ul>
@@ -131,15 +146,6 @@ $doc_url    = CBXUseronlineHelper::url_utmy( 'https://codeboxr.com/doc/cbxuseron
                                     <li class="updated">Style improvement for dashboard display.</li>
                                     <li class="updated">WordPress 6.8 compatible.</li>
                                     <li class="updated">Core plugin V1.3.5 released.</li>
-                                </ul>
-                            </div>
-                            <div class="release">
-                                <h3>Version 1.1.6</h3>
-                                <ul>
-                                    <li class="fixed">Plugin update checker warning fixed.</li>
-                                    <li class="updated">Plugin dashboard style updated.</li>
-                                    <li class="updated">WordPress 6.7.2 compatible.</li>
-                                    <li class="updated">Core plugin V1.3.4 released.</li>
                                 </ul>
                             </div>
                         </div>

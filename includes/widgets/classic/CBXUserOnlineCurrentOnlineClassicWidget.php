@@ -128,10 +128,7 @@ class CBXUserOnlineCurrentOnlineClassicWidget extends WP_Widget {
 			}
 		}
 
-		$instance = apply_filters( 'cbxuseronline_currentonline_widget_update', $instance, $new_instance, $old_instance );
-
-		return $instance;
-
+		return apply_filters( 'cbxuseronline_currentonline_widget_update', $instance, $new_instance, $old_instance );
 	}//end widget
 
 	/**

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBX User Online & Last Login\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-01 17:18+0000\n"
+"POT-Creation-Date: 2026-12-12 11:28+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -15,45 +15,41 @@ msgstr ""
 "X-Generator: Loco https://localise.biz/\n"
 "X-Loco-Version: 2.4.3; wp-5.5.1"
 
-#: includes/CBXUserOnlineHelper.php:868 includes/CBXUseronlineSetting.php:990
-#: templates/dashboard-useronline.php:103
+#: includes/CBXUserOnlineHelper.php:868 includes/CBXUserOnlineHelper.php:1095
+#: includes/CBXUseronlineSetting.php:990 templates/dashboard-useronline.php:103
 msgid " <strong>%</strong> bot"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:868 includes/CBXUseronlineSetting.php:990
-#: templates/dashboard-useronline.php:103
+#: includes/CBXUserOnlineHelper.php:868 includes/CBXUserOnlineHelper.php:1095
+#: includes/CBXUseronlineSetting.php:990 templates/dashboard-useronline.php:103
 msgid " <strong>%</strong> bots"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:855 includes/CBXUseronlineSetting.php:979
-#: templates/dashboard-useronline.php:92
+#: includes/CBXUserOnlineHelper.php:863 includes/CBXUserOnlineHelper.php:1082
+#: includes/CBXUseronlineSetting.php:979 templates/dashboard-useronline.php:92
 msgid " <strong>%</strong> guest"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:855 includes/CBXUseronlineSetting.php:979
-#: templates/dashboard-useronline.php:92
+#: includes/CBXUserOnlineHelper.php:863 includes/CBXUserOnlineHelper.php:1082
+#: includes/CBXUseronlineSetting.php:979 templates/dashboard-useronline.php:92
 msgid " <strong>%</strong> guests"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:840 includes/CBXUseronlineSetting.php:967
-#: templates/dashboard-useronline.php:80
+#: includes/CBXUserOnlineHelper.php:858 includes/CBXUserOnlineHelper.php:1070
+#: includes/CBXUseronlineSetting.php:967 templates/dashboard-useronline.php:80
 msgid " <strong>%</strong> member"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:840 includes/CBXUseronlineSetting.php:967
-#: templates/dashboard-useronline.php:80
+#: includes/CBXUserOnlineHelper.php:858 includes/CBXUserOnlineHelper.php:1070
+#: includes/CBXUseronlineSetting.php:967 templates/dashboard-useronline.php:80
 msgid " <strong>%</strong> members"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:872
-msgid " including"
-msgstr ""
-
-#: includes/CBXUserOnlineHelper.php:878 includes/CBXUseronlineSetting.php:999
+#: includes/CBXUseronlineSetting.php:999
 msgid " on this page"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:876 includes/CBXUseronlineSetting.php:997
+#: includes/CBXUseronlineSetting.php:997
 msgid " online"
 msgstr ""
 
@@ -79,15 +75,15 @@ msgstr ""
 msgid "Add New"
 msgstr ""
 
-#: includes/CBXUserOnlinePublic.php:107
+#: includes/CBXUserOnlinePublic.php:106
 msgid "Admin"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:1233
+#: includes/CBXUserOnlineHelper.php:1479
 msgid "Anonymous"
 msgstr ""
 
-#: includes/CBXUserOnlinePublic.php:113
+#: includes/CBXUserOnlinePublic.php:112
 msgid "Archive"
 msgstr ""
 
@@ -107,7 +103,11 @@ msgstr ""
 msgid "Attention"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:1086
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:198
+msgid "Avatar Size"
+msgstr ""
+
+#: includes/CBXUserOnlineHelper.php:1332
 msgid "Basic Settings"
 msgstr ""
 
@@ -125,13 +125,13 @@ msgid "cancel and close"
 msgstr ""
 
 #: includes/widgets/classic/CBXUserOnlineCurrentOnlineClassicWidget.php:13
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:37
-#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:26
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:36
+#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:178
 msgid "CBX Online: Current Online User"
 msgstr ""
 
-#: includes/CBXUserOnlinePublic.php:330
-#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:31
+#: includes/CBXUserOnlinePublic.php:329
+#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:183
 msgid "CBX User Online"
 msgstr ""
 
@@ -147,7 +147,7 @@ msgid ""
 "%2$s</a> installed and activated  - Codeboxr Team"
 msgstr ""
 
-#: templates/dashboard-doc.php:164
+#: templates/dashboard-doc.php:170
 msgid "CBX User Online & Last Login Plugin Details"
 msgstr ""
 
@@ -200,7 +200,7 @@ msgid ""
 "Documentation</a>"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:1115 includes/CBXUseronlineSetting.php:492
+#: includes/CBXUserOnlineHelper.php:1361 includes/CBXUseronlineSetting.php:492
 msgid "Check All"
 msgstr ""
 
@@ -250,7 +250,7 @@ msgstr ""
 msgid "codeboxr"
 msgstr ""
 
-#: templates/dashboard-doc.php:313
+#: templates/dashboard-doc.php:319
 msgid "Codeboxr News Updates"
 msgstr ""
 
@@ -290,11 +290,11 @@ msgstr ""
 msgid "Core Plugin Changelogs"
 msgstr ""
 
-#: templates/dashboard-doc.php:192
+#: templates/dashboard-doc.php:198
 msgid "Core Plugin Support"
 msgstr ""
 
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:68
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:66
 msgid "Current Online User"
 msgstr ""
 
@@ -314,7 +314,8 @@ msgstr ""
 
 #. 1: Date 2. Tim
 #. 1: Date 2. Time
-#: includes/CBXUserOnlineHelper.php:898 includes/CBXUseronlineSetting.php:1014
+#: includes/CBXUserOnlineHelper.php:954 includes/CBXUserOnlineHelper.php:1124
+#: includes/CBXUseronlineSetting.php:1014
 #: templates/dashboard-useronline.php:128
 #, php-format
 msgctxt "Date @ time"
@@ -349,7 +350,7 @@ msgstr ""
 msgid "Documentation"
 msgstr ""
 
-#: templates/dashboard-doc.php:174
+#: templates/dashboard-doc.php:180
 msgid "Documentation & User Guide"
 msgstr ""
 
@@ -357,11 +358,11 @@ msgstr ""
 msgid "Error"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:1149
+#: includes/CBXUserOnlineHelper.php:1395
 msgid "Following database tables will be reset/deleted and then re-created."
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:1113
+#: includes/CBXUserOnlineHelper.php:1359
 msgid ""
 "Following option values created by this plugin(including addon) from "
 "WordPress core option table"
@@ -376,12 +377,12 @@ msgstr ""
 msgid "Global Settings"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:1218 includes/CBXUserOnlineHelper.php:1238
-#: includes/CBXUserOnlinePublic.php:183
+#: includes/CBXUserOnlineHelper.php:1464 includes/CBXUserOnlineHelper.php:1484
+#: includes/CBXUserOnlinePublic.php:182
 msgid "Guest"
 msgstr ""
 
-#: templates/dashboard-doc.php:153
+#: templates/dashboard-doc.php:159
 msgid "Help & Supports"
 msgstr ""
 
@@ -389,17 +390,21 @@ msgstr ""
 msgid "Helps & Updates"
 msgstr ""
 
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:78
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:89
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:100
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:111
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:122
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:133
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:144
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:155
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:166
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:177
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:76
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:87
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:98
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:109
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:120
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:131
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:142
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:153
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:164
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:175
 msgid "Hide"
+msgstr ""
+
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:220
+msgid "Hide Name"
 msgstr ""
 
 #. Author URI of the plugin
@@ -430,7 +435,7 @@ msgstr ""
 msgid "Integrate Cookie Content Plugin"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:1090
+#: includes/CBXUserOnlineHelper.php:1336
 msgid "Integration"
 msgstr ""
 
@@ -462,9 +467,9 @@ msgstr ""
 msgid "Last login"
 msgstr ""
 
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:86
-#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:46
-#: includes/widgets/classic/views/admin.php:32
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:84
+#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:81
+#: includes/widgets/classic/views/admin.php:31
 msgid "Link user to author page"
 msgstr ""
 
@@ -481,9 +486,9 @@ msgstr ""
 msgid "Mobile"
 msgstr ""
 
-#. 1: Most user count 2. Most user countr date
 #. 1: Most user online count 2. Most user online date
-#: includes/CBXUserOnlineHelper.php:915 includes/CBXUseronlineSetting.php:1029
+#. 1: Most user count 2. Most user countr date
+#: includes/CBXUseronlineSetting.php:1029
 #: templates/dashboard-useronline.php:143
 #, php-format
 msgid "Most users ever online were <strong>%1$d</strong>, on %2$s"
@@ -496,26 +501,29 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: templates/dashboard-doc.php:209
+#: templates/dashboard-doc.php:215
 msgid "New Plugins: HRM & ERP "
 msgstr ""
 
 #: includes/CBXUserOnlineAdmin.php:178 includes/CBXUserOnlineAdmin.php:276
 #: includes/CBXUserOnlineAdmin.php:399
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:189
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:211
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:223
 #: includes/widgets/classic/views/admin.php:27
-#: includes/widgets/classic/views/admin.php:36
-#: includes/widgets/classic/views/admin.php:46
-#: includes/widgets/classic/views/admin.php:54
-#: includes/widgets/classic/views/admin.php:63
-#: includes/widgets/classic/views/admin.php:71
-#: includes/widgets/classic/views/admin.php:79
+#: includes/widgets/classic/views/admin.php:35
+#: includes/widgets/classic/views/admin.php:44
+#: includes/widgets/classic/views/admin.php:51
+#: includes/widgets/classic/views/admin.php:59
+#: includes/widgets/classic/views/admin.php:66
+#: includes/widgets/classic/views/admin.php:73
+#: includes/widgets/classic/views/admin.php:80
 #: includes/widgets/classic/views/admin.php:87
-#: includes/widgets/classic/views/admin.php:95
-#: includes/widgets/classic/views/admin.php:103
+#: includes/widgets/classic/views/admin.php:94
 msgid "No"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:1301
+#: includes/CBXUserOnlineHelper.php:1547
 msgid "None(Default)"
 msgstr ""
 
@@ -539,21 +547,31 @@ msgstr ""
 msgid "online"
 msgstr ""
 
+#: includes/CBXUserOnlineHelper.php:851
+msgid "online right now"
+msgstr ""
+
 #: includes/widgets/classic/CBXUserOnlineCurrentOnlineClassicWidget.php:50
-#: includes/widgets/classic/CBXUserOnlineCurrentOnlineClassicWidget.php:145
+#: includes/widgets/classic/CBXUserOnlineCurrentOnlineClassicWidget.php:142
 msgid "Online Users"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:1121 includes/CBXUserOnlineHelper.php:1142
+#: includes/CBXUserOnlineHelper.php:1367 includes/CBXUserOnlineHelper.php:1388
 msgid "Option ID"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:1120 includes/CBXUserOnlineHelper.php:1141
+#: includes/CBXUserOnlineHelper.php:1366 includes/CBXUserOnlineHelper.php:1387
 msgid "Option Name"
 msgstr ""
 
-#: templates/dashboard-doc.php:277
+#: templates/dashboard-doc.php:283
 msgid "Other WordPress Plugins"
+msgstr ""
+
+#. %s: Date when the most users were online.
+#: includes/CBXUserOnlineHelper.php:961
+#, php-format
+msgid "peak online, <strong>%s</strong>"
 msgstr ""
 
 #: includes/CBXUserOnlineAdmin.php:227
@@ -627,11 +645,11 @@ msgstr ""
 msgid "Please Select"
 msgstr ""
 
-#: templates/dashboard-doc.php:113
+#: templates/dashboard-doc.php:119
 msgid "Pro Addon Changelogs"
 msgstr ""
 
-#: templates/dashboard-doc.php:202
+#: templates/dashboard-doc.php:208
 msgid "Pro Addon Support"
 msgstr ""
 
@@ -655,7 +673,7 @@ msgstr ""
 msgid "Refresh Time"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:1232
+#: includes/CBXUserOnlineHelper.php:1478
 msgid "Registered"
 msgstr ""
 
@@ -675,7 +693,7 @@ msgstr ""
 msgid "Reset option values and all tables created by this plugin"
 msgstr ""
 
-#: templates/dashboard-doc.php:182
+#: templates/dashboard-doc.php:188
 msgid "Review & Rate CBX User Online & Last Login Plugin"
 msgstr ""
 
@@ -707,70 +725,78 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:77
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:88
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:99
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:110
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:121
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:132
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:143
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:154
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:165
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:176
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:75
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:86
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:97
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:108
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:119
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:130
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:141
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:152
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:163
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:174
 msgid "Show"
 msgstr ""
 
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:141
-#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:96
-#: includes/widgets/classic/views/admin.php:76
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:186
+msgid "Show Avatar"
+msgstr ""
+
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:139
+#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:131
+#: includes/widgets/classic/views/admin.php:70
 msgid "Show bot count"
 msgstr ""
 
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:152
-#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:106
-#: includes/widgets/classic/views/admin.php:84
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:150
+#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:141
+#: includes/widgets/classic/views/admin.php:77
 msgid "Show for current page"
 msgstr ""
 
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:130
-#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:86
-#: includes/widgets/classic/views/admin.php:68
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:208
+msgid "Show Grid"
+msgstr ""
+
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:128
+#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:121
+#: includes/widgets/classic/views/admin.php:63
 msgid "Show guest count"
 msgstr ""
 
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:108
-#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:66
-#: includes/widgets/classic/views/admin.php:51
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:106
+#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:101
+#: includes/widgets/classic/views/admin.php:48
 msgid "Show individual count"
 msgstr ""
 
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:119
-#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:76
-#: includes/widgets/classic/views/admin.php:60
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:117
+#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:111
+#: includes/widgets/classic/views/admin.php:56
 msgid "Show member count"
 msgstr ""
 
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:75
-#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:36
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:73
+#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:71
 #: includes/widgets/classic/views/admin.php:23
 msgid "Show Memberlist"
 msgstr ""
 
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:174
-#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:126
-#: includes/widgets/classic/views/admin.php:100
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:172
+#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:161
+#: includes/widgets/classic/views/admin.php:91
 msgid "Show mobile or desktop logged in status"
 msgstr ""
 
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:163
-#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:116
-#: includes/widgets/classic/views/admin.php:92
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:161
+#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:151
+#: includes/widgets/classic/views/admin.php:84
 msgid "Show most user online"
 msgstr ""
 
-#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:97
-#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:56
-#: includes/widgets/classic/views/admin.php:42
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:95
+#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:91
+#: includes/widgets/classic/views/admin.php:40
 msgid "Show online count"
 msgstr ""
 
@@ -787,11 +813,11 @@ msgstr ""
 msgid "Support & Docs"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:1154 includes/CBXUserOnlineHelper.php:1176
+#: includes/CBXUserOnlineHelper.php:1400 includes/CBXUserOnlineHelper.php:1422
 msgid "Table Name"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:1155 includes/CBXUserOnlineHelper.php:1177
+#: includes/CBXUserOnlineHelper.php:1401 includes/CBXUserOnlineHelper.php:1423
 msgid "Table Name in DB"
 msgstr ""
 
@@ -824,7 +850,7 @@ msgid "This plugin shows WordPress online users and records last login"
 msgstr ""
 
 #: includes/widgets/classic/CBXUserOnlineCurrentOnlineClassicWidget.php:16
-#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:27
+#: includes/widgets/vc/CBXUserOnlineCurrentOnlineVCWidget.php:179
 msgid "This widget shows current online users based on widget setting."
 msgstr ""
 
@@ -844,7 +870,7 @@ msgstr ""
 msgid "toggle color picker dialog"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:1094
+#: includes/CBXUserOnlineHelper.php:1340
 msgid "Tools"
 msgstr ""
 
@@ -852,17 +878,17 @@ msgstr ""
 msgid "Tools Settings"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:828 includes/CBXUseronlineSetting.php:957
+#: includes/CBXUserOnlineHelper.php:1058 includes/CBXUseronlineSetting.php:957
 #: templates/dashboard-useronline.php:67
 msgid "Total <strong>%</strong> user"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:828 includes/CBXUseronlineSetting.php:957
+#: includes/CBXUserOnlineHelper.php:1058 includes/CBXUseronlineSetting.php:957
 #: templates/dashboard-useronline.php:67
 msgid "Total <strong>%</strong> users"
 msgstr ""
 
-#: includes/CBXUserOnlineHelper.php:1115 includes/CBXUseronlineSetting.php:492
+#: includes/CBXUserOnlineHelper.php:1361 includes/CBXUseronlineSetting.php:492
 msgid "Uncheck All"
 msgstr ""
 
@@ -914,15 +940,18 @@ msgstr ""
 
 #: includes/CBXUserOnlineAdmin.php:177 includes/CBXUserOnlineAdmin.php:275
 #: includes/CBXUserOnlineAdmin.php:398
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:188
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:210
+#: includes/widgets/elementor/CBXUserOnlineCurrentOnlineElementorWidget.php:222
 #: includes/widgets/classic/views/admin.php:26
-#: includes/widgets/classic/views/admin.php:35
-#: includes/widgets/classic/views/admin.php:45
-#: includes/widgets/classic/views/admin.php:53
-#: includes/widgets/classic/views/admin.php:62
-#: includes/widgets/classic/views/admin.php:70
-#: includes/widgets/classic/views/admin.php:78
+#: includes/widgets/classic/views/admin.php:34
+#: includes/widgets/classic/views/admin.php:43
+#: includes/widgets/classic/views/admin.php:50
+#: includes/widgets/classic/views/admin.php:58
+#: includes/widgets/classic/views/admin.php:65
+#: includes/widgets/classic/views/admin.php:72
+#: includes/widgets/classic/views/admin.php:79
 #: includes/widgets/classic/views/admin.php:86
-#: includes/widgets/classic/views/admin.php:94
-#: includes/widgets/classic/views/admin.php:102
+#: includes/widgets/classic/views/admin.php:93
 msgid "Yes"
 msgstr ""

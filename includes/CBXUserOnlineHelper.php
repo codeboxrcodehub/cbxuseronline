@@ -125,11 +125,11 @@ class CBXUserOnlineHelper {
 			return;
 		}
 
-		do_action('cbxuseronline_init_cookie_before');
+		do_action( 'cbxuseronline_init_cookie_before' );
 
-		$init_cookie = apply_filters('cbxuseronline_init_cookie', true);
+		$init_cookie = apply_filters( 'cbxuseronline_init_cookie', true );
 
-		if($init_cookie){
+		if ( $init_cookie ) {
 			$cookie_value = 'wpuseronlineguest-' . wp_rand( CBXUSERONLINE_RAND_MIN, CBXUSERONLINE_RAND_MAX );
 			if ( ! isset( $_COOKIE[ CBXUSERONLINE_COOKIE_NAME ] ) && empty( $_COOKIE[ CBXUSERONLINE_COOKIE_NAME ] ) ) {
 				setcookie( CBXUSERONLINE_COOKIE_NAME, $cookie_value, CBXUSERONLINE_COOKIE_EXPIRATION_30DAYS, SITECOOKIEPATH, COOKIE_DOMAIN );
@@ -147,7 +147,7 @@ class CBXUserOnlineHelper {
 			}
 		}
 
-		do_action('cbxuseronline_init_cookie_after');
+		do_action( 'cbxuseronline_init_cookie_after' );
 	}//end method init_cookie
 
 	/**
@@ -778,7 +778,7 @@ class CBXUserOnlineHelper {
 	/**
 	 * Get online users
 	 *
-	 * @param  string  $page
+	 * @param string $page page url
 	 *
 	 * @return array
 	 */
@@ -811,8 +811,15 @@ class CBXUserOnlineHelper {
 
 	}//end method user_online
 
+	/**
+	 * Display online users
+	 *
+	 * @param $atts
+	 * @param $scope
+	 *
+	 * @return string
+	 */
 	public static function cbxuseronline_display( $atts, $scope = "shortcode" ) {
-
 		extract( $atts, EXTR_SKIP );
 
 		$userdata = CBXUseronlineHelper::user_online( $page );
@@ -822,10 +829,233 @@ class CBXUserOnlineHelper {
 		$output_online_count       = '';
 		$output_online_count_parts = '';
 
+		$total_output_html = '';
+
 		//usercount
 		if ( $count ) {
 			$user_count = isset( $userdata['count'] ) ? absint( $userdata['count'] ) : 0;
-			$output_online_count .= CBXUseronlineHelper::get_correct_plugral_text( $user_count, __( 'Total <strong>%</strong> users', 'cbxuseronline' ), __( 'Total <strong>%</strong> user', 'cbxuseronline' ) );
+			//$output_online_count .= CBXUseronlineHelper::get_correct_plugral_text( $user_count, __( 'Total <strong>%</strong> users', 'cbxuseronline' ), __( 'Total <strong>%</strong> user', 'cbxuseronline' ) );
+
+
+			$total_output_html .= '<div class="cbxuo-stats">';
+			$total_output_html .= '<div class="cbxuo-stats__item cbxuo-stats__item--live">';
+			$total_output_html .= '<div class="cbxuo-stats__icon">
+                                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                         stroke-width="2" stroke-linecap="round">
+                                                        <circle cx="12" cy="12" r="9"/>
+                                                        <path d="M12 7v5l3 2"/>
+                                                    </svg>
+                                                </div>';
+			$total_output_html .= '<div>';
+			$total_output_html .= '<div class="cbxuo-stats__value"><span class="cbxuo-pulse-dot"></span>' . esc_attr( number_format_i18n( absint( $user_count ) ) ) . '</div>';
+			$total_output_html .= '<div class="cbxuo-stats__label">' . esc_html__( 'online right now', 'cbxuseronline' ) . '</div>';
+
+			if ( $count_individual ) {
+				$total_output_html .= '<div class="cbxuo-stats__breakdown">';
+				if ( $member_count && $count_individual ) {
+					$members           = isset( $userdata['users_bygroup']['user'] ) ? $userdata['users_bygroup']['user'] : [];
+					$members_count     = sizeof( $members );
+					$total_output_html .= '<span class="cbxuo-chip">' . CBXUseronlineHelper::get_correct_plugral_text( absint( $members_count ), __( ' <strong>%</strong> members', 'cbxuseronline' ), __( ' <strong>%</strong> member', 'cbxuseronline' ) ) . '</span>';
+				}
+				if ( $guest_count && $count_individual ) {
+					$guest             = isset( $userdata['users_bygroup']['guest'] ) ? $userdata['users_bygroup']['guest'] : [];
+					$guests_count      = sizeof( $guest );
+					$total_output_html .= '<span class="cbxuo-chip">' . CBXUseronlineHelper::get_correct_plugral_text( absint( $guests_count ), __( ' <strong>%</strong> guests', 'cbxuseronline' ), __( ' <strong>%</strong> guest', 'cbxuseronline' ) ) . '</span>';
+				}
+				if ( $bot_count && $count_individual ) {
+					$bot               = isset( $userdata['users_bygroup']['bot'] ) ? $userdata['users_bygroup']['bot'] : [];
+					$bots_count        = sizeof( $bot );
+					$total_output_html .= '<span class="cbxuo-chip">' . CBXUseronlineHelper::get_correct_plugral_text( absint( $bots_count ), __( ' <strong>%</strong> bots', 'cbxuseronline' ), __( ' <strong>%</strong> bot', 'cbxuseronline' ) ) . '</span>';
+				}
+				$total_output_html .= '</div>';
+
+			}
+
+			$total_output_html .= '</div>';
+
+
+			/*//member
+			if ( $member_count && $count_individual ) {
+				$members       = isset( $userdata['users_bygroup']['user'] ) ? $userdata['users_bygroup']['user'] : [];
+				$members_count = sizeof( $members );
+
+				if ( $output_online_count_parts != '' && $member_count == 1 ) {
+					$output_online_count_parts .= ',';
+				}
+
+				$output_online_count_parts .= CBXUseronlineHelper::get_correct_plugral_text( $members_count, __( ' <strong>%</strong> members', 'cbxuseronline' ), __( ' <strong>%</strong> member', 'cbxuseronline' ) );
+
+			}
+
+			//guiest
+			if ( $guest_count && $count_individual ) {
+				$guest        = isset( $userdata['users_bygroup']['guest'] ) ? $userdata['users_bygroup']['guest'] : [];
+				$guests_count = sizeof( $guest );
+				if ( $output_online_count_parts != '' && $guest_count ) {
+					$output_online_count_parts .= ',';
+				}
+
+				$output_online_count_parts .= CBXUseronlineHelper::get_correct_plugral_text( $guests_count, __( ' <strong>%</strong> guests', 'cbxuseronline' ), __( ' <strong>%</strong> guest', 'cbxuseronline' ) );
+			}
+
+			//bot
+			if ( $bot_count && $count_individual ) {
+				$bot        = isset( $userdata['users_bygroup']['bot'] ) ? $userdata['users_bygroup']['bot'] : [];
+				$bots_count = sizeof( $bot );
+
+
+				if ( $output_online_count_parts != '' && ( $bot_count ) ) {
+					$output_online_count_parts .= ',';
+				}
+
+				$output_online_count_parts .= CBXUseronlineHelper::get_correct_plugral_text( $bots_count, __( ' <strong>%</strong> bots', 'cbxuseronline' ), __( ' <strong>%</strong> bot', 'cbxuseronline' ) );
+			}*/
+
+			$total_output_html .= '</div>';//.cbxuo-stats__item
+			$total_output_html .= '</div>';
+		}//end total count
+
+		/*if ( $output_online_count_parts != '' && $count_individual ) {
+			$output_online_count .= esc_html__( ' including', 'cbxuseronline' );
+			$output_online_count .= $output_online_count_parts;
+		}*/
+
+		/*$output_online_count .= esc_html__( ' online', 'cbxuseronline' );
+		if ( $page !== '' ) {
+			$output_online_count .= esc_html__( ' on this page', 'cbxuseronline' );
+		}
+
+		$output_online_count = '<p class="cbxuseronline_total_count">' . $output_online_count . '</p>';*/
+
+		$mostuser_output_html = '';
+
+		$most_useronline_html = '';
+		if ( $mostuseronline ) {
+			$most_useronline_html .= '<div class="cbxuo-stats__item cbxuo-stats__item--peak">';
+			$most_useronline_html .= '<div class="cbxuo-stats__icon">
+                                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                         stroke-width="2" stroke-linecap="round">
+                                                        <path d="M4 19V9M12 19V4M20 19v-6"/>
+                                                    </svg>
+                                                </div>';
+
+
+			$mostuser = get_option( 'cbxuseronline_mostonline', [] );
+
+			$mostuser_count = isset( $mostuser['count'] ) ? absint( $mostuser['count'] ) : 0;
+			$mostuser_date  = isset( $mostuser['date'] ) ? sanitize_text_field( $mostuser['date'] ) : '';
+
+
+			$mysql_date = false;
+
+			$date_format = esc_html( get_option( 'date_format', __( 'F j, Y' ) ) ); //phpcs:ignore WordPress.WP.I18n.MissingArgDomain
+			$time_format = esc_html( get_option( 'time_format', __( 'g:i a' ) ) );  //phpcs:ignore WordPress.WP.I18n.MissingArgDomain
+			/* translators: 1: Date 2. Tim */
+			$formatted_string = sprintf( esc_html_x( '%1$s @ %2$s', 'Date @ time', 'cbxuseronline' ), $date_format, $time_format );
+			$mostuser_date    = date_i18n( $formatted_string, $mostuser_date );
+
+
+			$most_useronline_html .= '<div>';
+			$most_useronline_html .= '<div class="cbxuo-stats__value">' . esc_attr( number_format_i18n( absint( $mostuser_count ) ) ) . '</div>';
+			// translators: %s: Date when the most users were online.
+			$most_useronline_html .= '<div class="cbxuo-stats__label">' . sprintf( wp_kses( __( 'peak online, <strong>%s</strong>', 'cbxuseronline' ), [ 'strong' => [] ] ), esc_attr( $mostuser_date ) ) . '</div>';
+			$most_useronline_html .= '</div>';
+
+			$most_useronline_html .= '</div>';//.cbxuo-stats__item
+
+
+			/* translators: 1: Most user count 2. Most user countr date */
+			//$most_useronline_html = '<p class="cbxuseronline_most_userinfo">' . sprintf( __( 'Most users ever online were <strong>%1$d</strong>, on %2$s', 'cbxuseronline' ), $mostuser_count, $mostuser_date ) . '</p>';
+		}
+
+		if ( $memberlist && isset( $userdata['users_bygroup']['user'] ) ) {
+
+			$output_members .= '<ul class="cbxuseronline_memberlist cbxuseronline_memberlist_' . esc_attr( $scope ) . '">';
+
+
+			foreach ( $userdata['users_bygroup']['user'] as $member ) {
+				$single_member_html = '';
+
+				$mobile_label       = '';
+				$mobile_label_class = '';
+
+				if ( $mobile ) {
+					$mobile_label = '<span class="cbxuseronline_' . ( ( $member->mobile ) ? 'mobile' : 'desktop' ) . ' ' . apply_filters( 'cbxuseronline_mobile_label_class', $mobile_label_class, $atts ) . '">&nbsp;</span>';
+				}
+
+				$memberlist_css_class = 'cbxuseronline_memberlist_item';
+				$memberlist_css_class = apply_filters( 'cbxuseronline_memberlist_css_class', $memberlist_css_class, $atts );
+
+				$member_name = apply_filters( 'cbxuseronline_memberitemname', $member->user_name, $atts );
+
+
+				$user_profile_link = get_author_posts_url( $member->userid );
+				$user_profile_link = apply_filters( 'cbxuseronline_member_profile_link', $user_profile_link, $member->userid );
+
+				$member_classname = apply_filters( 'cbxuseronline_membername_classname', 'cbxuseronline_membername', $member->userid );
+
+				$member_name_html = ( ( $member_name != '' ) ? '<span class="' . esc_attr( $member_classname ) . '">' . esc_html( $member_name ) . '</span>' : '' ) . $mobile_label;
+
+				$single_member_html_start = '<li class="' . esc_attr( $memberlist_css_class ) . '">';
+
+				if ( $linkusername ) {
+					$single_member_html .= '<a class="cbxuseronline_memberlist_item_name" title="' . esc_attr( $member->user_name ) . '" href="' . esc_url( $user_profile_link ) . '">';
+				} else {
+					$single_member_html .= '<div class="cbxuseronline_memberlist_item_name">';
+				}
+
+				//$single_member_html .= apply_filters( 'cbxuseronline_memberitemhtml', $member_name_html, $member->userid, $atts, $member );
+				$single_member_html .= apply_filters( 'cbxuseronline_member_item_html', $member_name_html, $member->userid, $atts, $member );
+
+				if ( $linkusername ) {
+					$single_member_html .= '</a>';
+				} else {
+					$single_member_html .= '</div>';
+				}
+
+				//$single_member_html = apply_filters( 'cbxuseronline_memberitemhtml_extra', $single_member_html, $member->userid, $atts, $member );
+				$single_member_html = apply_filters( 'cbxuseronline_member_item_html_extra', $single_member_html, $member->userid, $atts, $member );
+
+
+				$single_member_html_end = '</li>';
+
+				$single_member_html = $single_member_html_start . $single_member_html . $single_member_html_end;
+
+				$output_members .= $single_member_html;
+			}
+
+
+			$output_members .= '</ul>';
+			$output_members .= '<div class="cbxuseronlineclear"></div>';
+		}
+
+		//return '<div class="cbxuseronline cbxuseronline_box cbxuseronline_' . esc_attr( $scope ) . '">' . $total_output_html . $output_online_count . $most_useronline_html . $output_members . '</div>';
+		return '<div class="cbxuseronline cbxuseronline_box cbxuseronline_' . esc_attr( $scope ) . '">' . $total_output_html . $most_useronline_html . $output_members . '</div>';
+	}//end method cbxuseronline_display
+
+	public static function cbxuseronline_display_admin( $atts, $scope = "shortcode" ) {
+		extract( $atts, EXTR_SKIP );
+
+		$userdata = CBXUseronlineHelper::user_online( '' );
+
+
+		//$output = '';
+		$output_members            = '';
+		$output_online_count       = '';
+		$output_online_count_parts = '';
+
+		$users_count    = 0;
+		$members_count  = 0;
+		$guests_count   = 0;
+		$bots_count     = 0;
+		$mostuser_count = 0;
+		$mostuser_date  = '';
+
+
+		//usercount
+		if ( $count ) {
+			$users_count         = isset( $userdata['count'] ) ? absint( $userdata['count'] ) : 0;
+			$output_online_count .= CBXUseronlineHelper::get_correct_plugral_text( $users_count, __( 'Total <strong>%</strong> users', 'cbxuseronline' ), __( 'Total <strong>%</strong> user', 'cbxuseronline' ) );
 		}
 
 
@@ -846,11 +1076,8 @@ class CBXUserOnlineHelper {
 			$guest        = isset( $userdata['users_bygroup']['guest'] ) ? $userdata['users_bygroup']['guest'] : [];
 			$guests_count = sizeof( $guest );
 			if ( $output_online_count_parts != '' && $guest_count ) {
-
 				$output_online_count_parts .= ',';
-
 			}
-
 
 			$output_online_count_parts .= CBXUseronlineHelper::get_correct_plugral_text( $guests_count, __( ' <strong>%</strong> guests', 'cbxuseronline' ), __( ' <strong>%</strong> guest', 'cbxuseronline' ) );
 		}
@@ -868,23 +1095,22 @@ class CBXUserOnlineHelper {
 			$output_online_count_parts .= CBXUseronlineHelper::get_correct_plugral_text( $bots_count, __( ' <strong>%</strong> bots', 'cbxuseronline' ), __( ' <strong>%</strong> bot', 'cbxuseronline' ) );
 		}
 
-		if ( $output_online_count_parts != '' && $count_individual ) {
+		/*if ( $output_online_count_parts != '' && $count_individual ) {
 			$output_online_count .= esc_html__( ' including', 'cbxuseronline' );
 			$output_online_count .= $output_online_count_parts;
-		}
+		}*/
 
-		$output_online_count .= esc_html__( ' online', 'cbxuseronline' );
+		/*$output_online_count .= esc_html__( ' online', 'cbxuseronline' );
 		if ( $page != '' ) {
 			$output_online_count .= esc_html__( ' on this page', 'cbxuseronline' );
-		}
-		$output_online_count = '<p class="cbxuseronline_total_count">' . $output_online_count . '</p>';
+		}*/
+
+		//$output_online_count = '<p class="cbxuseronline_total_count">' . $output_online_count . '</p>';
 
 
 		$most_useronline_html = '';
 		if ( $mostuseronline ) {
 			$mostuser = get_option( 'cbxuseronline_mostonline', [] );
-
-
 
 			$mostuser_count = isset( $mostuser['count'] ) ? intval( $mostuser['count'] ) : 0;
 			$mostuser_date  = isset( $mostuser['date'] ) ? sanitize_text_field( $mostuser['date'] ) : '';
@@ -912,10 +1138,10 @@ class CBXUserOnlineHelper {
 
 
 			/* translators: 1: Most user count 2. Most user countr date */
-			$most_useronline_html = '<p class="cbxuseronline_most_userinfo">' . sprintf( __( 'Most users ever online were <strong>%1$d</strong>, on %2$s', 'cbxuseronline' ), $mostuser_count, $mostuser_date ) . '</p>';
+			//$most_useronline_html = '<p class="cbxuseronline_most_userinfo">' . sprintf( __( 'Most users ever online were <strong>%1$d</strong>, on %2$s', 'cbxuseronline' ), $mostuser_count, $mostuser_date ) . '</p>';
 		}
 
-		if ( $memberlist && isset( $userdata['users_bygroup']['user'] ) ) {
+		/*if ( $memberlist && isset( $userdata['users_bygroup']['user'] ) ) {
 
 			$output_members .= '<ul class="cbxuseronline_memberlist cbxuseronline_memberlist_' . $scope . '">';
 
@@ -952,7 +1178,8 @@ class CBXUserOnlineHelper {
 					$single_member_html .= '<div class="cbxuseronline_memberlist_item_name">';
 				}
 
-				$single_member_html .= apply_filters( 'cbxuseronline_memberitemhtml', $member_name_html, $member->userid, $atts, $member );
+				//$single_member_html .= apply_filters( 'cbxuseronline_memberitemhtml', $member_name_html, $member->userid, $atts, $member );
+				$single_member_html .= apply_filters( 'cbxuseronline_member_item_html', $member_name_html, $member->userid, $atts, $member );
 
 				if ( $linkusername ) {
 					$single_member_html .= '</a>';
@@ -960,7 +1187,8 @@ class CBXUserOnlineHelper {
 					$single_member_html .= '</div>';
 				}
 
-				$single_member_html = apply_filters( 'cbxuseronline_memberitemhtml_extra', $single_member_html, $member->userid, $atts, $member );
+				//$single_member_html = apply_filters( 'cbxuseronline_memberitemhtml_extra', $single_member_html, $member->userid, $atts, $member );
+				$single_member_html = apply_filters( 'cbxuseronline_member_item_html_extra', $single_member_html, $member->userid, $atts, $member );
 
 
 				$single_member_html_end = '</li>';
@@ -973,11 +1201,29 @@ class CBXUserOnlineHelper {
 
 			$output_members .= '</ul>';
 			$output_members .= '<div class="cbxuseronlineclear"></div>';
-		}
+		}*/
 
 
-		return '<div class="cbxuseronline cbxuseronline_' . $scope . '">' . $output_online_count . $most_useronline_html . $output_members . '</div>';
-	}//end method cbxuseronline_display
+		//return '<div class="cbxuseronline cbxuseronline_' . $scope . '">' . $output_online_count . $most_useronline_html . $output_members . '</div>';
+
+		return [
+			'total_online'         => $users_count,
+			//'total_show'           => $count,
+			'count_individual'     => $count_individual,
+			'total_online_members' => $members_count,
+			//'total_members_show'   => $member_count,
+			'total_online_guests'  => $guests_count,
+			//'total_guests_show'    => $guest_count,
+			'total_online_bots'    => $bots_count,
+			//'total_bots_show'      => $bot_count,
+			//'mostuseronline_show'  => $mostuseronline,
+			'mostuser_count'       => $mostuser_count,
+			'mostuser_date'        => $mostuser_date,
+			'page'                 => $page,
+			//'memberlist_show'      => $memberlist,
+			'userdata'             => $userdata,
+		];
+	}//end method cbxuseronline_display_admin
 
 	public static function cbxuseronline_number( $nooped_plural, $count, $text_domain ) {
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -1008,7 +1254,7 @@ class CBXUserOnlineHelper {
 	/**
 	 * Add utm params to any url
 	 *
-	 * @param  string  $url
+	 * @param string $url
 	 *
 	 * @return string
 	 */
@@ -1029,7 +1275,7 @@ class CBXUserOnlineHelper {
 	/**
 	 * Returns true/false based on user online by user id
 	 *
-	 * @param  int  $user_id
+	 * @param int $user_id
 	 *
 	 * @return true/false
 	 */
@@ -1189,9 +1435,9 @@ class CBXUserOnlineHelper {
 	/**
 	 * Get the user roles for voting purpose
 	 *
-	 * @param  bool  $plain
-	 * @param  bool  $include_guest
-	 * @param  array  $ignore
+	 * @param bool $plain
+	 * @param bool $include_guest
+	 * @param array $ignore
 	 *
 	 * @return array
 	 * @since 1.0.0
@@ -1274,7 +1520,7 @@ class CBXUserOnlineHelper {
 	/**
 	 * Check if a table exists in the WordPress database.
 	 *
-	 * @param  string  $table_name  The name of the table to check (without the WordPress table prefix).
+	 * @param string $table_name The name of the table to check (without the WordPress table prefix).
 	 *
 	 * @return bool True if the table exists, false otherwise.
 	 */

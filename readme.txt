@@ -2,8 +2,8 @@
 Contributors: codeboxr, manchumahara
 Tags: user online,online users,last login,user tracking,buddypress
 Requires at least: 5.3
-Tested up to: 7.1
-Stable tag: 2.0.1
+Tested up to: 7.2
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -144,6 +144,11 @@ Cookie name is "cbxuseronline-cookie", value is created dynamically
 
 
 == Changelog ==
+= 2.0.2 =
+* [improved] Improved WPBakery widgets
+* [updated] WPBakery widgets are not compatible with WPBakery 9.0 or later
+* [new] Pro addon 1.1.9 released
+
 = 2.0.1 =
 * [fixed] Pro addon compatibility check error fixed
 

@@ -3,7 +3,6 @@
 //namespace CBXOnlineElementorWidget\Widgets;
 
 
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
@@ -36,7 +35,6 @@ class CBXUserOnlineCurrentOnlineElementorWidget extends \Elementor\Widget_Base {
 	public function get_title() {
 		return esc_html__( 'CBX Online: Current Online User', 'cbxuseronline' );
 	}//end method get_title
-
 
 
 	/**
@@ -180,15 +178,58 @@ class CBXUserOnlineCurrentOnlineElementorWidget extends \Elementor\Widget_Base {
 			]
 		);
 
+		//if pro enabled then add extra fields
+		if ( defined( 'CBXUSERONLINEPROADDON_PLUGIN_NAME' ) ) {
+			$this->add_control(
+				'cbxuseronline_avatarlist',
+				[
+					'label'        => esc_html__( 'Show Avatar', 'cbxuseronline' ),
+					'type'         => \Elementor\Controls_Manager::SWITCHER,
+					'label_on'     => esc_html__( 'Yes', 'cbxuseronline' ),
+					'label_off'    => esc_html__( 'No', 'cbxuseronline' ),
+					'return_value' => 'yes',
+					'default'      => 'no',
+				]
+			);
+
+			$this->add_control(
+				'cbxuseronlineproaddon_avatarsize',
+				[
+					'label'       => esc_html__( 'Avatar Size', 'cbxuseronline' ),
+					'type'        => \Elementor\Controls_Manager::TEXT,
+					'default'     => 50,
+					'label_block' => true,
+				]
+			);
+
+			$this->add_control(
+				'cbxuseronline_grid',
+				[
+					'label'        => esc_html__( 'Show Grid', 'cbxuseronline' ),
+					'type'         => \Elementor\Controls_Manager::SWITCHER,
+					'label_on'     => esc_html__( 'Yes', 'cbxuseronline' ),
+					'label_off'    => esc_html__( 'No', 'cbxuseronline' ),
+					'return_value' => 'yes',
+					'default'      => 'no',
+				]
+			);
+
+			$this->add_control(
+				'cbxuseronline_hidename',
+				[
+					'label'        => esc_html__( 'Hide Name', 'cbxuseronline' ),
+					'type'         => \Elementor\Controls_Manager::SWITCHER,
+					'label_on'     => esc_html__( 'Yes', 'cbxuseronline' ),
+					'label_off'    => esc_html__( 'No', 'cbxuseronline' ),
+					'return_value' => 'yes',
+					'default'      => 'no',
+				]
+			);
+		}//end pro
+
 
 		$this->end_controls_section();
 	}
-
-
-
-
-
-
 
 	/**
 	 * Get widget categories.
@@ -204,11 +245,8 @@ class CBXUserOnlineCurrentOnlineElementorWidget extends \Elementor\Widget_Base {
 		return [ 'cbxuseronline' ];
 	}
 
-
-
-
 	/**
-	 * @param  int  $value
+	 * @param int $value
 	 *
 	 * @return int
 	 */
@@ -245,6 +283,13 @@ class CBXUserOnlineCurrentOnlineElementorWidget extends \Elementor\Widget_Base {
 		$page             = $atts['page'] = isset( $settings['cbxuseronline_page'] ) ? $this->yes_no_to_10( $settings['cbxuseronline_page'] ) : 0;
 		$mostuseronline   = $atts['mostuseronline'] = isset( $settings['cbxuseronline_mostuseronline'] ) ? $this->yes_no_to_10( $settings['cbxuseronline_mostuseronline'] ) : 0;
 		$mobile           = $atts['mobile'] = isset( $settings['cbxuseronline_mobile'] ) ? $this->yes_no_to_10( $settings['cbxuseronline_mobile'] ) : 0;
+
+		if ( defined( 'CBXUSERONLINEPROADDON_PLUGIN_NAME' ) ) {
+			$avatarlist = $atts['avatarlist'] = isset( $settings['cbxuseronline_avatarlist'] ) ? $this->yes_no_to_10( $settings['cbxuseronline_avatarlist'] ) : 0;
+			$avatarsize = $atts['avatarsize'] = isset( $settings['cbxuseronline_avatarsize'] ) ? absint( $settings['cbxuseronline_avatarsize'] ) : 50;
+			$grid       = $atts['grid'] = isset( $settings['cbxuseronline_grid'] ) ? $this->yes_no_to_10( $settings['cbxuseronline_grid'] ) : 0;
+			$hidename   = $atts['hidename'] = isset( $settings['cbxuseronline_hidename'] ) ? $this->yes_no_to_10( $settings['cbxuseronline_hidename'] ) : 0;
+		}
 
 
 		$atts = apply_filters( 'cbxuseronline_currentonline_shortcode_builder_elementor_attr', $atts, $settings );

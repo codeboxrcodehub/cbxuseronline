@@ -16,7 +16,7 @@
  * Plugin Name:       CBX User Online & Last Login
  * Plugin URI:        https://codeboxr.com/product/cbx-user-online-for-wordpress
  * Description:       This plugin shows WordPress online users and records last login
- * Version:           2.0.1
+ * Version:           2.0.2
  * Author:            codeboxr
  * Author URI:        https://codeboxr.com
  * License:           GPL-2.0+
@@ -32,14 +32,14 @@ if ( ! defined( 'WPINC' ) ) {
 
 //plugin definition specific constants
 defined( 'CBXUSERONLINE_PLUGIN_NAME' ) or define( 'CBXUSERONLINE_PLUGIN_NAME', 'cbxuseronline' );
-defined( 'CBXUSERONLINE_PLUGIN_VERSION' ) or define( 'CBXUSERONLINE_PLUGIN_VERSION', '2.0.1' );
+defined( 'CBXUSERONLINE_PLUGIN_VERSION' ) or define( 'CBXUSERONLINE_PLUGIN_VERSION', '2.0.2' );
 defined( 'CBXUSERONLINE_PLUGIN_BASE_NAME' ) or define( 'CBXUSERONLINE_PLUGIN_BASE_NAME', plugin_basename( __FILE__ ) );
 defined( 'CBXUSERONLINE_PLUGIN_ROOT_PATH' ) or define( 'CBXUSERONLINE_PLUGIN_ROOT_PATH', plugin_dir_path( __FILE__ ) );
 defined( 'CBXUSERONLINE_PLUGIN_ROOT_URL' ) or define( 'CBXUSERONLINE_PLUGIN_ROOT_URL', plugin_dir_url( __FILE__ ) );
 
 defined( 'CBXUSERONLINE_WP_MIN_VERSION' ) or define( 'CBXUSERONLINE_WP_MIN_VERSION', '5.3' );
 defined( 'CBXUSERONLINE_PHP_MIN_VERSION' ) or define( 'CBXUSERONLINE_PHP_MIN_VERSION', '7.4' );
-defined( 'CBXUSERONLINE_PRO_VERSION' ) or define( 'CBXUSERONLINE_PRO_VERSION', '1.1.8' );
+defined( 'CBXUSERONLINE_PRO_VERSION' ) or define( 'CBXUSERONLINE_PRO_VERSION', '1.1.9' );
 
 
 define( 'CBXUSERONLINE_COOKIE_NAME', 'cbxuseronline-cookie' );

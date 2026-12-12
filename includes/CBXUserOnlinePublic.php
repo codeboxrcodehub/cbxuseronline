@@ -97,7 +97,6 @@ class CBXUserOnlinePublic {
 
 
 		$scope = "shortcode";
-
 		return CBXUseronlineHelper::cbxuseronline_display( $atts, $scope );
 	}//end method cbxuseronline_shortcode
 
